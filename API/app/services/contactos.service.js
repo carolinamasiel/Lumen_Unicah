@@ -2,13 +2,13 @@
 const contactos = [
   {
     id: 1,
-    nombre: 'Lic. Julissa Rodríguez',
-    cargo: 'Encargada de Bienestar Universitario',
+    nombre: 'Lic. Julissa Lizeth Rodríguez Torres',
+    cargo: 'Asistente de Bienestar Universitario del campus',
     area: 'Bienestar',
     telefono: '+504 9500-0022',
     ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
-    correo: null,
-    horario: null,
+    correo: 'bienestarsa@unicah.edu',
+    horario: 'Lunes a viernes, de 8:00 a. m. a 5:00 p. m.',
     fotografia: null
   },
   {
@@ -18,8 +18,8 @@ const contactos = [
     area: 'Pastoral',
     telefono: '+504 9700-0774',
     ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
-    correo: null,
-    horario: null,
+    correo: 'pastoralsa@unicah.edu',
+    horario: 'Lunes a viernes, de 8:00 a. m. a 4:00 p. m.',
     fotografia: null
   }
 ]

@@ -20,10 +20,10 @@ const bienestar = {
     nombre: 'Julissa Lizeth Rodríguez Torres',
     cargo: 'Asistente de Bienestar Universitario del campus',
     correo: 'bienestarsa@unicah.edu',
-    telefono: '95000022',
+    telefono: '+504 9500-0022',
     horario: 'Lunes a viernes, de 8:00 a. m. a 5:00 p. m.',
     ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
-    telefonoPublicoAutorizado: false
+    telefonoPublicoAutorizado: true
   },
 
   servicios: [
