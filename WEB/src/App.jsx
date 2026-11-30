@@ -18,6 +18,7 @@ import Grupos from './pages/Grupos/Grupos'
 import Pastoral from './pages/Pastoral/Pastoral'
 import Contactos from './pages/Contactos/Contactos'
 import Bienestar from './pages/Bienestar/Bienestar'
+import SolicitudBeca from './pages/Bienestar/SolicitudBeca'
 
 const menu = [
   { nombre: 'Asistente', icono: MessageCircle },
@@ -35,6 +36,7 @@ const mensajeInicial = {
 
 function App() {
 
+  const [mostrarSolicitudBeca, setMostrarSolicitudBeca] = useState(false)
   const [seccion, setSeccion] = useState('Asistente')
   const [pregunta, setPregunta] = useState('')
   const [pensando, setPensando] = useState(false)
@@ -112,7 +114,34 @@ const historial = mensajes
     'hablar con alguien',
     'hablar con un sacerdote'
   ].some(frase => textoNormalizado.includes(frase))
+  // SOLICITUD DE BECA: mostrar opciones dentro del chat
+  const esSolicitudBeca =
+    /\bbecas?\b/.test(textoNormalizado) &&
+    /(solicit|solicitud|llen|formular|descarg|complet|tramitar|prepar|ayud)/.test(
+      textoNormalizado
+    )
 
+  if (esSolicitudBeca) {
+    setMensajes(anteriores => [
+      ...anteriores,
+      {
+        tipo: 'usuario',
+        texto: mensaje
+      },
+      {
+        tipo: 'bot',
+        texto:
+          '¡Claro! 💙💛 Puedo ayudarte con la solicitud de beca REG-PS.206.\n\n' +
+          'Elige si prefieres descargar el formulario vacío ' +
+          'o completarlo aquí mismo con LUMEN.',
+        opcionesBeca: true,
+        formularioAbierto: false
+      }
+    ])
+
+    setPregunta('')
+    return
+  }
   // Mostrar el mensaje del estudiante
   setMensajes(anteriores => [
     ...anteriores,
@@ -296,11 +325,63 @@ const historial = mensajes
                   
 <div className={`mensaje ${mensaje.tipo}`}>
   {mensaje.tipo === 'bot' ? (
-    <ReactMarkdown>
-      {mensaje.texto}
-    </ReactMarkdown>
-  ) : (
+    <ReactMarkdown
+  components={{
+    a: ({ href, children }) => {
+      if (
+        href === '/formularios/solicitud-beca-unicah.docx'
+      ) {
+        return (
+          <a
+            href={href}
+            download="solicitud-beca-unicah.docx"
+            className="enlace-descarga-beca"
+          >
+            📄 {children}
+          </a>
+        )
+      }
+
+      return <a href={href}>{children}</a>
+    }
+  }}
+>
+  {mensaje.texto}
+</ReactMarkdown>
+    ) : (
     mensaje.texto
+  )}
+
+  {mensaje.opcionesBeca && (
+    <div
+      style={{
+        display: 'grid',
+        gap: '12px',
+        marginTop: '16px'
+      }}
+    >
+      <a
+        href="/formularios/solicitud-beca-unicah.docx"
+        download="solicitud-beca-unicah.docx"
+        className="enlace-descarga-beca"
+        style={{
+          display: 'block',
+          textAlign: 'center'
+        }}
+      >
+        📄 Descargar formulario vacío
+      </a>
+
+     <button
+  type="button"
+  className="bienestar-boton-becas"
+  onClick={() => setMostrarSolicitudBeca(true)}
+>
+  ✍️ Llenar con LUMEN
+</button>
+
+     
+    </div>
   )}
 </div>
 
@@ -352,7 +433,17 @@ const historial = mensajes
                   <Church size={16} />
                   Conocer Pastoral
                 </button>
-
+<button
+  type="button"
+  onClick={() =>
+    enviarMensaje(
+      'Quiero solicitar una beca. Dame el formulario REG-PS.206 y explícame cómo llenarlo paso a paso.'
+    )
+  }
+>
+  <HeartHandshake size={16} />
+  Solicitar una beca
+</button>
               </div>
 
             )}
@@ -453,9 +544,47 @@ const historial = mensajes
         <footer className="pie">
           LUMEN UNICAH · Bienestar y Pastoral
           · Prototipo académico
-        </footer>
+               </footer>
 
       </main>
+
+      {mostrarSolicitudBeca && (
+        <div
+          className="solicitud-modal-fondo"
+          onClick={() => setMostrarSolicitudBeca(false)}
+        >
+          <div
+            className="solicitud-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Preparar solicitud de beca"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="solicitud-modal-encabezado">
+              <div>
+                <h3>Preparar solicitud de beca</h3>
+                <p>
+                  Completa el formulario en tu navegador.
+                  No envíes información personal al chat.
+                </p>
+              </div>
+
+              <button
+                type="button"
+                className="solicitud-modal-cerrar"
+                onClick={() => setMostrarSolicitudBeca(false)}
+                aria-label="Cerrar formulario"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="solicitud-modal-contenido">
+              <SolicitudBeca />
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   )

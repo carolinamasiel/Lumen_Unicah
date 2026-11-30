@@ -10,7 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "docxtemplater": "^3.71.1",
     "lucide-react": "^1.74.0",
+    "pizzip": "^3.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0"

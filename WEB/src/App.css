@@ -1223,3 +1223,110 @@
 .mensaje.bot strong {
   font-weight: 700;
 }
+/* Botón para descargar formularios desde el chat */
+
+.mensaje.bot .enlace-descarga-beca {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 6px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: #193f75;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.mensaje.bot .enlace-descarga-beca:hover {
+  background: #28558e;
+  color: #ffffff;
+}
+
+.mensaje.bot .enlace-descarga-beca:focus-visible {
+  outline: 3px solid #d6aa41;
+  outline-offset: 3px;
+}
+
+.solicitud-modal-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 9999;
+}
+
+.solicitud-modal {
+  width: min(980px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  border: 1px solid #d9e2f1;
+}
+
+.solicitud-modal-encabezado {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 28px 12px;
+  border-bottom: 1px solid #e7edf6;
+}
+
+.solicitud-modal-encabezado h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #163b7a;
+}
+
+.solicitud-modal-encabezado p {
+  margin: 8px 0 0;
+  color: #5f6f8f;
+  line-height: 1.5;
+}
+
+.solicitud-modal-cerrar {
+  border: none;
+  background: #eef3fb;
+  color: #163b7a;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.solicitud-modal-cerrar:hover {
+  background: #dfe9f8;
+}
+
+.solicitud-modal-contenido {
+  padding: 24px 28px 28px;
+}
+
+@media (max-width: 768px) {
+  .solicitud-modal-fondo {
+    padding: 12px;
+  }
+
+  .solicitud-modal {
+    width: 100%;
+    max-height: 94vh;
+    border-radius: 18px;
+  }
+
+  .solicitud-modal-encabezado,
+  .solicitud-modal-contenido {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

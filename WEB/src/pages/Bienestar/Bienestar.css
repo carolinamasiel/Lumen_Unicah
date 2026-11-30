@@ -350,3 +350,245 @@
     font-size: 18px;
   }
 }
+
+/* TARJETA DE SOLICITUD DE BECA */
+
+.bienestar-descarga {
+  margin-top: 28px;
+  margin-bottom: 28px;
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #e2e8f2;
+  border-left: 4px solid #d6aa41;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(20, 42, 79, 0.04);
+}
+
+.bienestar-descarga h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #183c70;
+}
+
+.bienestar-descarga p {
+  margin: 0 0 18px;
+  max-width: 750px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #627084;
+}
+
+.bienestar-descarga .bienestar-boton-becas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  text-decoration: none;
+  white-space: normal;
+}
+
+.bienestar-descarga .bienestar-boton-becas:focus-visible {
+  outline: 3px solid #d6aa41;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .bienestar-descarga {
+    padding: 18px;
+    margin-top: 22px;
+    margin-bottom: 22px;
+  }
+}
+
+/* ASISTENTE DE SOLICITUD DE BECA */
+
+.bienestar-opcion-solicitud {
+  margin: 18px 0 28px;
+}
+
+.bienestar-opcion-solicitud > button {
+  margin-bottom: 14px;
+}
+
+.bienestar-opcion-solicitud form {
+  display: grid;
+  gap: 12px;
+}
+
+.bienestar-opcion-solicitud label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #193b6f;
+}
+
+.bienestar-opcion-solicitud input,
+.bienestar-opcion-solicitud select,
+.bienestar-opcion-solicitud textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #dce4ef;
+  border-radius: 9px;
+  background: #fff;
+  color: #213047;
+  font: inherit;
+}
+
+.bienestar-opcion-solicitud input:focus,
+.bienestar-opcion-solicitud select:focus,
+.bienestar-opcion-solicitud textarea:focus {
+  outline: 2px solid #d6aa41;
+  outline-offset: 2px;
+}
+
+.bienestar-descarga {
+  background: #fff;
+  border-radius: 20px;
+  padding: 0;
+  box-shadow: none;
+  border: none;
+  max-width: 100%;
+}
+
+.bienestar-descarga h3 {
+  font-size: 2rem;
+  color: #163b7a;
+  margin-bottom: 12px;
+}
+
+.bienestar-descarga form {
+  display: grid;
+  gap: 16px;
+}
+
+.bienestar-descarga input,
+.bienestar-descarga select,
+.bienestar-descarga textarea {
+  width: 100%;
+  border: 1px solid #cfd8e6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+  background: #fff;
+}
+
+.bienestar-descarga input:focus,
+.bienestar-descarga select:focus,
+.bienestar-descarga textarea:focus {
+  outline: none;
+  border-color: #1f4fa3;
+  box-shadow: 0 0 0 3px rgba(31, 79, 163, 0.12);
+}
+
+.bienestar-boton-becas {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+/* OPCIONES DE SOLICITUD DE BECA */
+
+.bienestar-opciones-solicitud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.bienestar-opciones-solicitud .bienestar-boton-becas,
+.bienestar-opciones-solicitud a {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .bienestar-opciones-solicitud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bienestar-opciones-solicitud a,
+  .bienestar-opciones-solicitud button {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}
+/* OPCIONES DE SOLICITUD DE BECA */
+
+.bienestar-opciones-solicitud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.bienestar-opciones-solicitud .bienestar-boton-becas {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  width: auto;
+  text-decoration: none;
+}
+
+.bienestar-formulario-solicitud {
+  width: 100%;
+  min-width: 0;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.bienestar-formulario-solicitud .bienestar-descarga {
+  padding: 0;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  .bienestar-opciones-solicitud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bienestar-opciones-solicitud .bienestar-boton-becas {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+/* ESPACIADO DE LA TARJETA DE SOLICITUD DE BECA */
+
+.bienestar-pagina > .bienestar-descarga {
+  padding: 32px 36px;
+  box-sizing: border-box;
+}
+
+.bienestar-pagina > .bienestar-descarga h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.bienestar-pagina > .bienestar-descarga p {
+  margin-bottom: 22px;
+  line-height: 1.7;
+}
+
+.bienestar-pagina > .bienestar-descarga
+.bienestar-opciones-solicitud {
+  margin-top: 18px;
+}
+
+@media (max-width: 600px) {
+  .bienestar-pagina > .bienestar-descarga {
+    padding: 24px 20px;
+  }
+}

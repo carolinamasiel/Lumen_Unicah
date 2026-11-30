@@ -14,7 +14,7 @@ import {
   obtenerBienestar,
   obtenerBecas
 } from '../../api/bienestar.api'
-
+import SolicitudBeca from './SolicitudBeca'
 import './Bienestar.css'
 
 function Bienestar() {
@@ -23,6 +23,7 @@ function Bienestar() {
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
   const [mostrarBecas, setMostrarBecas] = useState(false)
+  const [mostrarSolicitud, setMostrarSolicitud] = useState(false)
 
   useEffect(() => {
     const controlador = new AbortController()
@@ -179,14 +180,51 @@ function Bienestar() {
             Los beneficios y requisitos de becas deben
             confirmarse con Bienestar Universitario.
           </p>
+          <div className="bienestar-descarga">
+  <h3>¿Quieres solicitar una beca?</h3>
 
+  <p>
+    Elige cómo deseas completar el formulario oficial
+    REG-PS.206 de la Universidad Católica de Honduras.
+  </p>
+
+  <div className="bienestar-opciones-solicitud">
+
+    <a
+      href="/formularios/solicitud-beca-unicah.docx"
+      download="solicitud-beca-unicah.docx"
+      className="bienestar-boton-becas"
+    >
+      Descargar formulario vacío
+      <ArrowRight size={16} />
+    </a>
+
+    <button
+      type="button"
+      className="bienestar-boton-becas"
+      onClick={() => setMostrarSolicitud(!mostrarSolicitud)}
+      aria-expanded={mostrarSolicitud}
+    >
+      {mostrarSolicitud
+        ? 'Cerrar formulario'
+        : 'Llenar con LUMEN'}
+    </button>
+
+  </div>
+
+  {mostrarSolicitud && (
+    <div className="bienestar-formulario-solicitud">
+      <SolicitudBeca />
+    </div>
+  )}
+</div>
           <div className="bienestar-contacto">
             <h3>¿Necesitas orientación?</h3>
 
             <p>
-              {bienestar.contacto.nombre}
-              {' · '}
-              {bienestar.contacto.cargo}
+             Lic. {bienestar.contacto.nombre}
+{' · '}
+{bienestar.contacto.cargo}
             </p>
 
             <div>
