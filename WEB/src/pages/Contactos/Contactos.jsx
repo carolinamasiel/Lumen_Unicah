@@ -3,9 +3,10 @@ import { useEffect, useState } from 'react'
 import {
   ContactRound,
   MapPin,
-  Phone,
+    Phone,
   Mail,
-  Clock
+  Clock,
+  MessageCircle
 } from 'lucide-react'
 
 import { obtenerContactos } from '../../api/contactos.api'
@@ -109,11 +110,11 @@ function Contactos() {
                 </div>
 
                 <div>
-                  <Phone size={16} aria-hidden="true" />
-                  <span>
-                    Teléfono pendiente de autorización
-                  </span>
-                </div>
+  <Phone size={16} aria-hidden="true" />
+  <span>
+    {contacto.telefono || 'Teléfono por confirmar'}
+  </span>
+</div>
 
                 <div>
                   <Mail size={16} aria-hidden="true" />
@@ -122,6 +123,19 @@ function Contactos() {
                   </span>
                 </div>
               </div>
+
+              {contacto.telefono && (
+  <a
+    href={`https://wa.me/${contacto.telefono.replace(/\D/g, '')}`}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="contactos-whatsapp"
+    aria-label={`Escribir por WhatsApp a ${contacto.area}`}
+  >
+    <MessageCircle size={18} aria-hidden="true" />
+    Escribir por WhatsApp
+  </a>
+)}
             </article>
           ))}
 

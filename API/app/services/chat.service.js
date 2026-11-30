@@ -3,6 +3,7 @@ const { obtenerServicios } = require('./servicios.service')
 const { obtenerGrupos } = require('./grupos.service')
 const { obtenerBienestar } = require('./bienestar.service')
 const { obtenerBecas } = require('./becas.service')
+const { obtenerContactos } = require('./contactos.service')
 
 async function responderConIA(mensaje, historial = []) {
   if (!process.env.GEMINI_API_KEY) {
@@ -29,14 +30,18 @@ if (!contactoBienestar.telefonoPublicoAutorizado) {
 }
 
 const informacion = {
+  contactos: obtenerContactos(),
   institucion: 'Universidad Católica de Honduras',
 
   pastoral: {
-    ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
-    correo: 'pastoralsa@unicah.edu',
-    servicios: obtenerServicios(),
-    grupos: obtenerGrupos()
-  },
+  ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
+  correo: 'pastoralsa@unicah.edu',
+  telefono: '+504 9700-0774',
+  horario: 'Lunes a viernes, de 8:00 a. m. a 4:00 p. m.',
+  contacto: 'Hermana Lucía',
+  servicios: obtenerServicios(),
+  grupos: obtenerGrupos()
+},
 
   bienestar: {
     ...datosBienestar,
@@ -140,6 +145,25 @@ REGLAS:
 
 17. No proporciones teléfonos que no estén autorizados
     para publicación.
+
+    18. Cuando un estudiante pregunte con quién comunicarse,
+    a quién acudir o cómo solicitar acompañamiento,
+    proporciona el contacto institucional correspondiente.
+
+    Para acompañamiento espiritual, indica que puede
+    consultar por la Hermana Lucía en Pastoral Universitaria.
+
+    Teléfono: +504 9700-0774.
+    Correo: pastoralsa@unicah.edu.
+    Horario: lunes a viernes, de 8:00 a. m. a 4:00 p. m.
+    Ubicación: Oficina de Bienestar y Pastoral, Edificio B.
+
+    No afirmes que puedes agendar una cita directamente.
+
+19. Cuando un estudiante solicite el contacto de Bienestar,
+    proporciona el nombre de la Lic. Julissa Lizeth
+    Rodríguez Torres, su correo, teléfono y horario
+    según la información institucional disponible.
       `
     }
   })

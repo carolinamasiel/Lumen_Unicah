@@ -194,3 +194,31 @@
     padding: 18px;
   }
 }
+/* BOTÓN DE WHATSAPP */
+
+.contactos-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 14px;
+  padding: 11px 16px;
+  border-radius: 11px;
+  background: #168a4a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.contactos-whatsapp:hover {
+  background: #116b3a;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.contactos-whatsapp:focus-visible {
+  outline: 3px solid #96dcb2;
+  outline-offset: 3px;
+}
