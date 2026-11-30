@@ -12,6 +12,11 @@ import {
 } from 'lucide-react'
 
 import './App.css'
+import ReactMarkdown from 'react-markdown'
+import { enviarMensajeIA } from './api/chat.api'
+import Grupos from './pages/Grupos/Grupos'
+import Pastoral from './pages/Pastoral/Pastoral'
+import Contactos from './pages/Contactos/Contactos'
 
 const menu = [
   { nombre: 'Asistente', icono: MessageCircle },
@@ -72,10 +77,24 @@ const nuevaConversacion = () => {
 
   // ENVIAR MENSAJE
 
-const enviarMensaje = (texto) => {
-  if (!texto.trim() || pensando || respondiendo || acompanando) return
 
-  const textoNormalizado = texto
+const enviarMensaje = async (texto) => {
+  const mensaje = texto.trim()
+const historial = mensajes
+  .slice(1)
+  .slice(-6)
+  .map(item => ({
+    role: item.tipo === 'usuario' ? 'user' : 'model',
+    text: item.texto
+  }))
+  if (
+    !mensaje ||
+    pensando ||
+    respondiendo ||
+    acompanando
+  ) return
+
+  const textoNormalizado = mensaje
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -88,61 +107,68 @@ const enviarMensaje = (texto) => {
     'me siento solo',
     'me siento sola',
     'orientacion espiritual',
-    'acompañamiento',
+    'acompanamiento',
     'hablar con alguien',
     'hablar con un sacerdote'
-  ].some(frase =>
-    textoNormalizado.includes(
-      frase.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    )
-  )
+  ].some(frase => textoNormalizado.includes(frase))
 
+  // Mostrar el mensaje del estudiante
   setMensajes(anteriores => [
     ...anteriores,
     {
       tipo: 'usuario',
-      texto: texto.trim()
+      texto: mensaje
     }
   ])
 
   setPregunta('')
   setPensando(true)
 
-  setTimeout(() => {
+  try {
+    // Consultar Gemini a través de Express
+    const respuesta = await enviarMensajeIA(mensaje, historial)
+
+    // Mostrar la respuesta real
+    setMensajes(anteriores => [
+      ...anteriores,
+      {
+        tipo: 'bot',
+        texto: respuesta
+      }
+    ])
+
     setPensando(false)
 
+    // Activar la animación correspondiente
     if (necesitaApoyo) {
       setAcompanando(true)
-
-      setMensajes(anteriores => [
-        ...anteriores,
-        {
-          tipo: 'bot',
-          texto: 'Gracias por acercarte a mí. 💛 Puedo orientarte sobre los servicios de acompañamiento de Bienestar y Pastoral. Por ahora estoy en una versión de demostración y todavía no tengo acceso a los contactos oficiales.'
-        }
-      ])
 
       setTimeout(() => {
         setAcompanando(false)
       }, 5000)
-
     } else {
       setRespondiendo(true)
-
-      setMensajes(anteriores => [
-        ...anteriores,
-        {
-          tipo: 'bot',
-          texto: 'Gracias por acercarte a mí. 💛 Actualmente estoy en una versión de demostración.'
-        }
-      ])
 
       setTimeout(() => {
         setRespondiendo(false)
       }, 3000)
     }
 
-  }, 2500)
+  } catch (error) {
+    console.error('Error al consultar Gemini:', error)
+
+    setPensando(false)
+
+    setMensajes(anteriores => [
+      ...anteriores,
+      {
+        tipo: 'bot',
+        texto:
+          'Lo siento 💛 No pude obtener una respuesta ' +
+          'en este momento. Intenta nuevamente.'
+      }
+    ])
+  }
 }
 
 
@@ -266,9 +292,17 @@ const enviarMensaje = (texto) => {
                     />
                   )}
 
-                  <div className={`mensaje ${mensaje.tipo}`}>
-                    {mensaje.texto}
-                  </div>
+                  
+<div className={`mensaje ${mensaje.tipo}`}>
+  {mensaje.tipo === 'bot' ? (
+    <ReactMarkdown>
+      {mensaje.texto}
+    </ReactMarkdown>
+  ) : (
+    mensaje.texto
+  )}
+</div>
+
 
                 </div>
 
@@ -375,11 +409,29 @@ const enviarMensaje = (texto) => {
               personal sensible.
             </p>
 
+          
           </section>
+
+        
+        ) : seccion === 'Grupos y comunidades' ? (
+
+          <Grupos />
+
+        
+        ) : seccion === 'Pastoral' ? (
+
+          <Pastoral />
+
+        ) : seccion === 'Contactos' ? (
+
+          <Contactos />
 
         ) : (
 
+
+
           <section className="panel">
+
 
             <h2>{seccion}</h2>
 

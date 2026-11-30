@@ -1197,3 +1197,29 @@
     gap: 8px;
   }
 }
+
+
+/* Formato Markdown de respuestas de LUMEN */
+
+.mensaje.bot p {
+  margin: 0 0 10px;
+  line-height: 1.6;
+}
+
+.mensaje.bot p:last-child {
+  margin-bottom: 0;
+}
+
+.mensaje.bot ul,
+.mensaje.bot ol {
+  margin: 8px 0 12px;
+  padding-left: 24px;
+}
+
+.mensaje.bot li {
+  margin-bottom: 6px;
+}
+
+.mensaje.bot strong {
+  font-weight: 700;
+}
