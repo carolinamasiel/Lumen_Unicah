@@ -6,6 +6,8 @@ const serviciosRoutes = require('./routes/servicios.routes')
 const gruposRoutes = require('./routes/grupos.routes')
 const app = express()
 const chatRoutes = require('./routes/chat.routes')
+const bienestarRoutes = require('./routes/bienestar.routes')
+const becasRoutes = require('./routes/becas.routes')
 
 app.use(cors({
   origin: 'http://localhost:5173'
@@ -25,5 +27,7 @@ app.use('/api/contactos', contactosRoutes)
 app.use('/api/servicios', serviciosRoutes)
 app.use('/api/grupos', gruposRoutes)
 app.use('/api/chat', chatRoutes)
+app.use('/api/bienestar', bienestarRoutes)
+app.use('/api/becas', becasRoutes)
 
 module.exports = app

@@ -17,6 +17,7 @@ import { enviarMensajeIA } from './api/chat.api'
 import Grupos from './pages/Grupos/Grupos'
 import Pastoral from './pages/Pastoral/Pastoral'
 import Contactos from './pages/Contactos/Contactos'
+import Bienestar from './pages/Bienestar/Bienestar'
 
 const menu = [
   { nombre: 'Asistente', icono: MessageCircle },
@@ -422,6 +423,9 @@ const historial = mensajes
 
           <Pastoral />
 
+          ) : seccion === 'Bienestar' ? (
+
+         <Bienestar />
         ) : seccion === 'Contactos' ? (
 
           <Contactos />

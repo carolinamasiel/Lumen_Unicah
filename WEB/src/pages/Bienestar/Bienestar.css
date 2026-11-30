@@ -1,0 +1,352 @@
+
+/* ========================================
+   LUMEN UNICAH - BIENESTAR UNIVERSITARIO
+   ======================================== */
+
+.bienestar-pagina {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 26px;
+  color: #213047;
+  box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+
+.bienestar-encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 26px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #112f60, #1c508c);
+  color: #ffffff;
+}
+
+.bienestar-etiqueta {
+  display: inline-block;
+  margin-bottom: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  color: #ffe08a;
+}
+
+.bienestar-encabezado h2 {
+  margin: 0 0 8px;
+  font-size: clamp(22px, 3vw, 32px);
+  color: #ffffff;
+}
+
+.bienestar-encabezado p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e8eef8;
+}
+
+.bienestar-icono-principal {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.13);
+  color: #ffe08a;
+}
+
+/* RESUMEN */
+
+.bienestar-resumen {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.bienestar-resumen-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 18px;
+  border: 1px solid #e2e8f2;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(20, 42, 79, 0.04);
+}
+
+.bienestar-resumen-card svg {
+  color: #c89928;
+}
+
+.bienestar-resumen-card span {
+  font-size: 12px;
+  color: #627084;
+}
+
+.bienestar-resumen-card strong {
+  font-size: 26px;
+  line-height: 1.2;
+  color: #183c70;
+}
+
+.bienestar-resumen-card .bienestar-horario {
+  font-size: 16px;
+}
+
+.bienestar-resumen-card small {
+  font-size: 12px;
+  color: #627084;
+}
+
+/* TÍTULOS DE SECCIÓN */
+
+.bienestar-titulo-seccion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 26px 0 14px;
+}
+
+.bienestar-titulo-seccion h3 {
+  margin: 0;
+  font-size: 20px;
+  color: #183c70;
+}
+
+.bienestar-titulo-seccion > span {
+  font-size: 12px;
+  color: #708096;
+}
+
+.bienestar-separacion {
+  margin-top: 30px;
+}
+
+/* SERVICIOS */
+
+.bienestar-servicios {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bienestar-servicio {
+  padding: 17px;
+  border: 1px solid #e2e8f2;
+  border-radius: 16px;
+  background: #ffffff;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.bienestar-servicio:hover {
+  border-color: #d2ad55;
+  transform: translateY(-2px);
+}
+
+.bienestar-categoria {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 5px 9px;
+  border-radius: 30px;
+  background: #f2f5fb;
+  color: #365e96;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.bienestar-servicio h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+  color: #193b6f;
+}
+
+.bienestar-servicio p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #627084;
+}
+
+/* BECAS */
+
+.bienestar-boton-becas {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #193f75;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bienestar-boton-becas:hover {
+  background: #28558e;
+}
+
+.bienestar-becas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bienestar-beca {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e2e8f2;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.bienestar-beca > svg {
+  color: #c89928;
+}
+
+.bienestar-beca h4 {
+  margin: 10px 0 6px;
+  font-size: 16px;
+  color: #193b6f;
+}
+
+.bienestar-beca p {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #627084;
+}
+
+.bienestar-beca details {
+  padding-top: 12px;
+  border-top: 1px solid #e8edf4;
+}
+
+.bienestar-beca summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: #28558e;
+}
+
+.bienestar-beca details strong {
+  display: block;
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.bienestar-beca ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+
+.bienestar-beca li {
+  margin-bottom: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #627084;
+}
+
+.bienestar-nota-becas {
+  margin-top: 15px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #6a7484;
+}
+
+/* CONTACTO */
+
+.bienestar-contacto {
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid #e2e8f2;
+  border-left: 4px solid #d6aa41;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.bienestar-contacto h3 {
+  margin: 0 0 10px;
+  font-size: 18px;
+  color: #183c70;
+}
+
+.bienestar-contacto > p {
+  margin: 0 0 14px;
+  font-size: 13px;
+  color: #56677d;
+}
+
+.bienestar-contacto > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 9px;
+  font-size: 13px;
+  color: #56677d;
+}
+
+.bienestar-contacto svg {
+  flex-shrink: 0;
+  color: #c89928;
+}
+
+.bienestar-contacto a {
+  color: #1b518e;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.bienestar-contacto a:hover {
+  text-decoration: underline;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .bienestar-pagina {
+    padding: 18px;
+  }
+
+  .bienestar-servicios {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .bienestar-pagina {
+    padding: 12px;
+  }
+
+  .bienestar-encabezado {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .bienestar-icono-principal {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+  }
+
+  .bienestar-resumen {
+    grid-template-columns: 1fr;
+  }
+
+  .bienestar-servicios,
+  .bienestar-becas {
+    grid-template-columns: 1fr;
+  }
+
+  .bienestar-titulo-seccion h3 {
+    font-size: 18px;
+  }
+}

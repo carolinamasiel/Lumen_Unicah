@@ -1,6 +1,8 @@
 
 const { obtenerServicios } = require('./servicios.service')
 const { obtenerGrupos } = require('./grupos.service')
+const { obtenerBienestar } = require('./bienestar.service')
+const { obtenerBecas } = require('./becas.service')
 
 async function responderConIA(mensaje, historial = []) {
   if (!process.env.GEMINI_API_KEY) {
@@ -14,12 +16,42 @@ async function responderConIA(mensaje, historial = []) {
   })
 
   // Información institucional disponible
-  const informacion = {
-    institucion: 'Universidad Católica de Honduras',
+  
+const datosBienestar = obtenerBienestar()
+
+const contactoBienestar = {
+  ...datosBienestar.contacto
+}
+
+// No enviar teléfonos no autorizados a Gemini
+if (!contactoBienestar.telefonoPublicoAutorizado) {
+  delete contactoBienestar.telefono
+}
+
+const informacion = {
+  institucion: 'Universidad Católica de Honduras',
+
+  pastoral: {
     ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
+    correo: 'pastoralsa@unicah.edu',
     servicios: obtenerServicios(),
     grupos: obtenerGrupos()
+  },
+
+  bienestar: {
+    ...datosBienestar,
+    contacto: contactoBienestar
+  },
+
+  becas: {
+    programas: obtenerBecas(),
+    aviso:
+      'Información basada en material proporcionado ' +
+      'para el prototipo. Los beneficios, requisitos ' +
+      'y vigencia deben confirmarse con Bienestar.'
   }
+}
+
 
   // Conservar únicamente los últimos seis mensajes válidos
   const conversacion = historial
@@ -83,6 +115,31 @@ REGLAS:
 8. Responde normalmente en 2 a 5 oraciones.
 
 9. Mantén una actitud cercana y respetuosa.
+10. También puedes orientar sobre Bienestar Universitario,
+    becas, beneficios, requisitos y trámites estudiantiles.
+
+11. Cuando expliques una beca, distingue entre beneficio,
+    requisitos para solicitarla y condiciones para mantenerla.
+
+12. No inventes porcentajes, convocatorias, plazos,
+    formularios ni aprobaciones de becas.
+
+13. Si preguntan por una beca específica, usa los datos
+    correspondientes a ese programa.
+
+14. Aclara que los beneficios de las becas están sujetos
+    a confirmación de vigencia y condiciones institucionales.
+
+15. Si preguntan por atención emocional, explica que
+    Bienestar ofrece orientación y asesoramiento,
+    pero no diagnósticos clínicos.
+
+16. Si un estudiante necesita una cita, orienta sobre
+    la oficina y los medios de contacto disponibles.
+    No afirmes que puedes reservarla automáticamente.
+
+17. No proporciones teléfonos que no estén autorizados
+    para publicación.
       `
     }
   })
