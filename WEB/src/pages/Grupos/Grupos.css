@@ -18,19 +18,20 @@
 /* Encabezado */
 .grupos-encabezado {
   margin-bottom: 28px;
+  padding: 26px 30px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #092a80, #174ba0);
 }
-
 .grupos-encabezado h2 {
   margin: 0 0 10px;
-  color: #002080;
-  font-size: 28px;
+  color: #ffffff;
+  font-size: 30px;
   font-weight: 700;
 }
-
 .grupos-encabezado p {
   margin: 0;
-  color: #64748b;
-  font-size: 15px;
+  color: #dce7ff;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -151,4 +152,50 @@
   .grupos-tarjeta:hover {
     transform: none;
   }
+}
+
+/* GRUPOS - DISEÑO MINIMALISTA */
+
+.grupos-cuadricula {
+  display: block;
+}
+
+.grupos-tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 4px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #dbe3ee;
+  border-radius: 0;
+  box-shadow: none;
+  transition: none;
+}
+
+.grupos-tarjeta:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.grupos-icono {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: #c99a18;
+}
+
+.grupos-tarjeta h3 {
+  font-size: 18px;
+  color: #173b79;
+}
+
+.grupos-tarjeta p {
+  font-size: 14px;
+  color: #52627b;
+}
+
+.grupos-detalles {
+  margin-top: 4px;
+  padding-top: 10px;
 }

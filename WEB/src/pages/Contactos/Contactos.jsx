@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import {
   ContactRound,
   MapPin,
-    Phone,
+  Phone,
   Mail,
   Clock,
   MessageCircle
@@ -47,15 +47,18 @@ function Contactos() {
   return (
     <section className="contactos-pagina">
 
+      {/* ENCABEZADO */}
+
       <header className="contactos-encabezado">
         <div>
           <span className="contactos-etiqueta">
             LUMEN UNICAH / DIRECTORIO
           </span>
+
           <h2>Contactos</h2>
+
           <p>
-            Encuentra información de las áreas de
-            Bienestar y Pastoral Universitaria.
+            Comunícate con Bienestar y Pastoral Universitaria.
           </p>
         </div>
 
@@ -64,9 +67,12 @@ function Contactos() {
         </div>
       </header>
 
+      {/* ESTADOS */}
 
       {cargando && (
-        <p className="contactos-estado">Cargando contactos...</p>
+        <p className="contactos-estado">
+          Cargando contactos...
+        </p>
       )}
 
       {error && (
@@ -75,75 +81,128 @@ function Contactos() {
         </p>
       )}
 
+      {/* DIRECTORIO */}
+
       {!cargando && !error && (
-        <div className="contactos-cuadricula">
-          {contactos.map(contacto => (
-            <article className="contactos-tarjeta" key={contacto.id}>
-              <div className="contactos-tarjeta-superior">
-                <div className="contactos-avatar">
-                  <ContactRound size={25} aria-hidden="true" />
-                </div>
+        <>
+          <div className="contactos-cuadricula">
 
-                <span className="contactos-area">
-                  {contacto.area}
-                </span>
-              </div>
+            {contactos.map(contacto => {
+              const telefono = contacto.telefono || ''
+              const numeroLimpio = telefono.replace(/\D/g, '')
 
-              <h3>{contacto.nombre}</h3>
-              <p className="contactos-cargo">
-                {contacto.cargo || 'Cargo por confirmar'}
-              </p>
+              const correo = contacto.correo || ''
 
-              <div className="contactos-detalles">
-                <div>
-                  <MapPin size={16} aria-hidden="true" />
-                  <span>
-                    {contacto.ubicacion || 'Ubicación por confirmar'}
-                  </span>
-                </div>
+              return (
+                <article
+                  className="contactos-tarjeta"
+                  key={contacto.id}
+                >
 
-                <div>
-                  <Clock size={16} aria-hidden="true" />
-                  <span>
-                    {contacto.horario || 'Horario por confirmar'}
-                  </span>
-                </div>
+                  <div className="contactos-tarjeta-superior">
+                    <span className="contactos-area">
+                      {contacto.area}
+                    </span>
+                  </div>
 
-                <div>
-  <Phone size={16} aria-hidden="true" />
-  <span>
-    {contacto.telefono || 'Teléfono por confirmar'}
-  </span>
-</div>
+                  <h3>{contacto.nombre}</h3>
 
-                <div>
-                  <Mail size={16} aria-hidden="true" />
-                  <span>
-                    {contacto.correo || 'Correo por confirmar'}
-                  </span>
-                </div>
-              </div>
+                  <p className="contactos-cargo">
+                    {contacto.cargo || 'Cargo por confirmar'}
+                  </p>
 
-              {contacto.telefono && (
-  <a
-    href={`https://wa.me/${contacto.telefono.replace(/\D/g, '')}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="contactos-whatsapp"
-    aria-label={`Escribir por WhatsApp a ${contacto.area}`}
-  >
-    <MessageCircle size={18} aria-hidden="true" />
-    Escribir por WhatsApp
-  </a>
+                  {/* DATOS */}
+
+                  <div className="contactos-detalles">
+
+                    <div>
+                      <MapPin size={17} aria-hidden="true" />
+                      <span>
+                        {contacto.ubicacion ||
+                          'Ubicación por confirmar'}
+                      </span>
+                    </div>
+
+                    <div>
+                      <Clock size={17} aria-hidden="true" />
+                      <span>
+                        {contacto.horario ||
+                          'Horario por confirmar'}
+                      </span>
+                    </div>
+
+                    <div>
+                      <Phone size={17} aria-hidden="true" />
+
+                      {telefono ? (
+                        <a href={`tel:+${numeroLimpio}`}>
+                          {telefono}
+                        </a>
+                      ) : (
+                        <span>Teléfono por confirmar</span>
+                      )}
+                    </div>
+
+                    <div>
+                      <Mail size={17} aria-hidden="true" />
+
+                      {correo ? (
+                        <a href={`mailto:${correo}`}>
+                          {correo}
+                        </a>
+                      ) : (
+                        <span>Correo por confirmar</span>
+                      )}
+                    </div>
+
+                  </div>
+
+                  {/* ACCIONES */}
+
+{/* ACCIONES: SOLO WHATSAPP */}
+
+{numeroLimpio && (
+  <div className="contactos-acciones">
+    <a
+      href={`https://wa.me/${numeroLimpio}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="contactos-whatsapp"
+      aria-label={`Escribir por WhatsApp a ${contacto.nombre}`}
+    >
+      <MessageCircle size={18} aria-hidden="true" />
+      Escribir por WhatsApp
+    </a>
+  </div>
 )}
-            </article>
-          ))}
 
-          {contactos.length === 0 && (
-            <p>No hay contactos disponibles todavía.</p>
+
+                </article>
+              )
+            })}
+
+            {contactos.length === 0 && (
+              <p className="contactos-estado">
+                No hay contactos disponibles todavía.
+              </p>
+            )}
+
+          </div>
+
+          {/* INFORMACIÓN DE UBICACIÓN */}
+
+          {contactos.length > 0 && (
+            <div className="contactos-ubicacion-general">
+              <MapPin size={18} aria-hidden="true" />
+              <span>
+                Para atención presencial, consulta la ubicación
+                indicada en cada contacto.
+              </span>
+            </div>
           )}
-        </div>
+        </>
       )}
+
     </section>
   )
 }

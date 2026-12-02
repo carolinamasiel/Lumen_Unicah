@@ -18,6 +18,7 @@ import Grupos from './pages/Grupos/Grupos'
 import Pastoral from './pages/Pastoral/Pastoral'
 import Contactos from './pages/Contactos/Contactos'
 import Bienestar from './pages/Bienestar/Bienestar'
+import Calendario from './pages/Calendario/Calendario'
 import SolicitudBeca from './pages/Bienestar/SolicitudBeca'
 
 const menu = [
@@ -512,11 +513,17 @@ const historial = mensajes
         
         ) : seccion === 'Pastoral' ? (
 
-          <Pastoral />
+  <Pastoral
+    onVerCalendario={() => setSeccion('Calendario')}
+  />
 
-          ) : seccion === 'Bienestar' ? (
+          ) : seccion === 'Calendario' ? (
 
-         <Bienestar />
+  <Calendario />
+
+) : seccion === 'Bienestar' ? (
+
+  <Bienestar />
         ) : seccion === 'Contactos' ? (
 
           <Contactos />

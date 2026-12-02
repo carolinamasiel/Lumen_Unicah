@@ -1330,3 +1330,397 @@
     padding-right: 16px;
   }
 }
+
+/* ==============================================
+   LUMEN UNICAH
+   SISTEMA VISUAL UNIFICADO - TODAS LAS SECCIONES
+   ============================================== */
+
+/* 1. MISMO ESPACIO LATERAL EN CADA PÁGINA */
+
+:is(
+  .bienestar-pagina,
+  .pastoral-dashboard,
+  .contactos-pagina,
+  .grupos-pagina,
+  .calendario-pagina
+) {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+
+  padding: 24px 28px 32px !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 2. ENCABEZADOS DEL MISMO TAMAÑO */
+
+:is(
+  .bienestar-encabezado,
+  .pastoral-dashboard-header,
+  .contactos-encabezado,
+  .grupos-encabezado,
+  .calendario-encabezado
+) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 20px !important;
+
+  width: 100% !important;
+  height: 176px !important;
+  min-height: 176px !important;
+
+  box-sizing: border-box !important;
+  padding: 26px 30px !important;
+
+  margin: 0 0 22px !important;
+
+  border-radius: 18px !important;
+  border: none !important;
+
+  background: linear-gradient(
+    135deg,
+    #092a80,
+    #174ba0
+  ) !important;
+
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+/* 3. MISMA TIPOGRAFÍA DE LOS TÍTULOS */
+
+:is(
+  .bienestar-encabezado,
+  .pastoral-dashboard-header,
+  .contactos-encabezado,
+  .grupos-encabezado,
+  .calendario-encabezado
+) :is(h1, h2) {
+  margin: 0 0 8px !important;
+
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+
+  font-family: inherit !important;
+  letter-spacing: normal !important;
+
+  color: #ffffff !important;
+}
+
+/* 4. MISMO TAMAÑO DE LAS DESCRIPCIONES */
+
+:is(
+  .bienestar-encabezado,
+  .pastoral-dashboard-header,
+  .contactos-encabezado,
+  .grupos-encabezado,
+  .calendario-encabezado
+) p {
+  margin: 0 !important;
+
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+
+  font-family: inherit !important;
+
+  color: #dce7ff !important;
+}
+
+/* 5. ETIQUETAS AMARILLAS */
+
+:is(
+  .bienestar-etiqueta,
+  .pastoral-etiqueta,
+  .contactos-etiqueta
+) {
+  display: block !important;
+  width: fit-content;
+
+  margin: 0 0 10px !important;
+  padding-left: 10px !important;
+
+  border-left: 3px solid #ffce53 !important;
+
+  color: #ffce53 !important;
+
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 1.2px !important;
+}
+
+/* 6. ICONOS DE LA MISMA MEDIDA */
+
+:is(
+  .bienestar-icono-principal,
+  .pastoral-header-icono,
+  .contactos-icono-principal
+) {
+  display: grid !important;
+  place-items: center !important;
+
+  width: 62px !important;
+  height: 62px !important;
+  min-width: 62px !important;
+  flex-shrink: 0 !important;
+
+  border-radius: 16px !important;
+
+  background: rgba(
+    255, 255, 255, 0.10
+  ) !important;
+
+  color: #ffce53 !important;
+}
+
+/* 7. ENCABEZADO DE GRUPOS */
+
+.grupos-encabezado {
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+}
+
+.grupos-encabezado::before {
+  content: "LUMEN UNICAH / COMUNIDADES";
+
+  display: block;
+  margin-bottom: 10px;
+  padding-left: 10px;
+
+  border-left: 3px solid #ffce53;
+
+  color: #ffce53;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+}
+
+/* 8. ENCABEZADO DEL CALENDARIO */
+
+.calendario-encabezado {
+  overflow: hidden !important;
+}
+
+.calendario-encabezado > div {
+  min-width: 0;
+}
+
+/* 9. ADAPTACIÓN A TABLET */
+
+@media (max-width: 850px) {
+
+  :is(
+    .bienestar-pagina,
+    .pastoral-dashboard,
+    .contactos-pagina,
+    .grupos-pagina,
+    .calendario-pagina
+  ) {
+    padding: 18px !important;
+  }
+
+  :is(
+    .bienestar-encabezado,
+    .pastoral-dashboard-header,
+    .contactos-encabezado,
+    .grupos-encabezado,
+    .calendario-encabezado
+  ) {
+    padding: 22px !important;
+  }
+}
+
+/* 10. ADAPTACIÓN A CELULAR */
+
+@media (max-width: 600px) {
+
+  :is(
+    .bienestar-pagina,
+    .pastoral-dashboard,
+    .contactos-pagina,
+    .grupos-pagina,
+    .calendario-pagina
+  ) {
+    padding: 12px !important;
+  }
+
+  :is(
+    .bienestar-encabezado,
+    .pastoral-dashboard-header,
+    .contactos-encabezado,
+    .grupos-encabezado,
+    .calendario-encabezado
+  ) {
+    height: auto !important;
+    min-height: 145px !important;
+
+    padding: 20px !important;
+    gap: 12px !important;
+
+    border-radius: 16px !important;
+  }
+
+  :is(
+    .bienestar-encabezado,
+    .pastoral-dashboard-header,
+    .contactos-encabezado,
+    .grupos-encabezado,
+    .calendario-encabezado
+  ) :is(h1, h2) {
+    font-size: 23px !important;
+  }
+
+  :is(
+    .bienestar-encabezado,
+    .pastoral-dashboard-header,
+    .contactos-encabezado,
+    .grupos-encabezado,
+    .calendario-encabezado
+  ) p {
+    font-size: 12px !important;
+  }
+
+  :is(
+    .bienestar-icono-principal,
+    .pastoral-header-icono,
+    .contactos-icono-principal
+  ) {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+  }
+
+}
+
+/* ==========================================
+   AJUSTE FINAL: CALENDARIO Y GRUPOS
+   No modifica Bienestar, Pastoral ni Contactos
+   ========================================== */
+
+/* CALENDARIO: MISMA ESCALA QUE LAS OTRAS PÁGINAS */
+
+.calendario-encabezado {
+  height: 176px !important;
+  min-height: 176px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 0 !important;
+  padding: 26px 30px !important;
+}
+
+.calendario-encabezado h2 {
+  font-size: 30px !important;
+  line-height: 1.25 !important;
+  margin: 0 0 8px !important;
+}
+
+/* El ícono del calendario junto al título */
+.calendario-encabezado h2 svg {
+  width: 30px !important;
+  height: 30px !important;
+  flex-shrink: 0;
+  vertical-align: middle;
+  margin-right: 10px;
+}
+
+.calendario-encabezado p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+/* GRUPOS: ETIQUETA, TÍTULO Y TEXTO MÁS JUNTOS */
+
+.grupos-encabezado {
+  height: 176px !important;
+  min-height: 176px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 0 !important;
+  padding: 26px 30px !important;
+}
+
+.grupos-encabezado::before {
+  margin: 0 0 10px !important;
+}
+
+.grupos-encabezado h2 {
+  font-size: 30px !important;
+  line-height: 1.25 !important;
+  margin: 0 0 8px !important;
+}
+
+.grupos-encabezado p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  margin: 0 !important;
+}
+
+/* ADAPTACIÓN A CELULARES */
+
+@media (max-width: 600px) {
+  .calendario-encabezado,
+  .grupos-encabezado {
+    height: auto !important;
+    min-height: 145px !important;
+    padding: 20px !important;
+  }
+
+  .calendario-encabezado h2,
+  .grupos-encabezado h2 {
+    font-size: 23px !important;
+  }
+
+  .calendario-encabezado h2 svg {
+    width: 23px !important;
+    height: 23px !important;
+  }
+
+  .calendario-encabezado p,
+  .grupos-encabezado p {
+    font-size: 12px !important;
+  }
+}
+
+/* ==========================================
+   LUMEN UNICAH - SCROLL UNIFICADO
+   ========================================== */
+
+/* DESKTOP Y TABLET HORIZONTAL */
+
+@media (min-width: 769px) {
+
+  /* Una sola zona de desplazamiento */
+  .contenido {
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: #aab8cf transparent;
+  }
+
+  /* Evitar barras internas en las páginas */
+  .contenido > .bienestar-pagina,
+  .contenido > .pastoral-dashboard,
+  .contenido > .contactos-pagina,
+  .contenido > .grupos-pagina,
+  .contenido > .calendario-pagina {
+    flex: 0 0 auto;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+}

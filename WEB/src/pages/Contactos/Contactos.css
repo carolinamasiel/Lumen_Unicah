@@ -1,7 +1,10 @@
 
-/* ======================================
+/* ==========================================
    LUMEN UNICAH - CONTACTOS
-   ====================================== */
+   DISEÑO MINIMALISTA INSTITUCIONAL
+   ========================================== */
+
+/* CONTENEDOR PRINCIPAL */
 
 .contactos-pagina {
   flex: 1;
@@ -9,64 +12,97 @@
   min-height: 0;
   height: 100%;
   overflow-y: auto;
-  padding: 24px 28px;
   box-sizing: border-box;
+  padding: 24px 28px 40px;
   background: #f5f7fb;
 }
 
-/* ENCABEZADO */
+/* ==========================================
+   ENCABEZADO AZUL
+   ========================================== */
 
 .contactos-encabezado {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  gap: 20px;
+
+  margin-bottom: 28px;
+  padding: 26px 30px;
+
+  border-radius: 18px;
+
+  background: linear-gradient(
+    135deg,
+    #092a80,
+    #174ba0
+  );
+
+  color: #ffffff;
 }
 
 .contactos-etiqueta {
   display: block;
-  color: #b78000;
-  font-size: 10px;
+  margin-bottom: 10px;
+  padding-left: 10px;
+
+  border-left: 3px solid #ffce53;
+
+  color: #ffce53;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
-  margin-bottom: 6px;
 }
 
 .contactos-encabezado h2 {
-  margin: 0 0 6px;
-  color: #002080;
-  font-size: 25px;
+  margin: 0 0 8px;
+
+  color: #ffffff;
+
+  font-size: clamp(25px, 2.5vw, 32px);
+  line-height: 1.2;
+  font-weight: 700;
 }
 
 .contactos-encabezado p {
   margin: 0;
-  color: #64748b;
-  font-size: 13px;
-  line-height: 1.5;
+
+  color: #dce7ff;
+
+  font-size: 14px;
+  line-height: 1.6;
 }
 
 .contactos-icono-principal {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
+
+  width: 62px;
+  height: 62px;
   flex-shrink: 0;
-  background: #fff4d4;
-  border-radius: 15px;
-  color: #002080;
+
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffce53;
 }
 
-/* AVISO */
+/* ==========================================
+   AVISOS
+   ========================================== */
 
 .contactos-aviso {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 20px;
-  padding: 14px 16px;
-  background: #fff7df;
-  border-radius: 12px;
+
+  margin-bottom: 22px;
+  padding: 12px 16px;
+
+  border-left: 3px solid #d49a00;
+  border-radius: 8px;
+
+  background: #fff8e7;
   color: #8a6a25;
 }
 
@@ -77,76 +113,121 @@
 
 .contactos-aviso p {
   margin: 0;
+
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
-/* TARJETAS */
+/* ==========================================
+   DIRECTORIO SIN TARJETAS
+   ========================================== */
 
 .contactos-cuadricula {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 18px;
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+  width: 100%;
 }
+
+/* CADA PERSONA ES UNA SECCIÓN */
 
 .contactos-tarjeta {
   display: flex;
   flex-direction: column;
-  min-width: 0;
   gap: 10px;
-  padding: 20px;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 15px;
-  box-shadow: 0 3px 12px rgba(0, 32, 128, 0.04);
+
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 24px 8px 28px;
+
+  background: transparent;
+
+  border: none;
+  border-bottom: 1px solid #dbe3ee;
+  border-radius: 0;
+
+  box-shadow: none;
 }
+
+.contactos-tarjeta:first-child {
+  padding-top: 4px;
+}
+
+.contactos-tarjeta:last-child {
+  border-bottom: none;
+}
+
+/* ZONA SUPERIOR */
 
 .contactos-tarjeta-superior {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 4px;
 }
+
+/* ELIMINAMOS EL CUADRO DEL AVATAR */
 
 .contactos-avatar {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: #fff4d4;
-  color: #c58b00;
-  border-radius: 12px;
+  display: none;
 }
 
+/* ETIQUETA DEL ÁREA */
+
 .contactos-area {
-  color: #002080;
-  background: #edf2ff;
-  border-radius: 8px;
-  padding: 5px 10px;
+  display: inline-block;
+
+  padding: 6px 11px;
+  border-radius: 7px;
+
+  background: #fff3cf;
+  color: #896600;
+
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 700;
 }
+
+/* NOMBRE */
 
 .contactos-tarjeta h3 {
   margin: 0;
-  color: #002080;
-  font-size: 19px;
+
+  color: #173b79;
+
+  font-size: clamp(19px, 2vw, 23px);
   line-height: 1.3;
+  font-weight: 700;
 }
+
+/* CARGO */
 
 .contactos-cargo {
-  margin: 0;
-  color: #64748b;
-  font-size: 13px;
+  margin: 0 0 6px;
+
+  color: #68778d;
+
+  font-size: 14px;
+  line-height: 1.5;
 }
 
+/* ==========================================
+   INFORMACIÓN DEL CONTACTO
+   ========================================== */
+
 .contactos-detalles {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  column-gap: 30px;
+  row-gap: 15px;
+
+  margin-top: 8px;
+  padding-top: 18px;
+
   border-top: 1px solid #e2e8f0;
 }
 
@@ -154,66 +235,69 @@
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  color: #475569;
-  font-size: 12px;
-  line-height: 1.5;
+
+  min-width: 0;
+
+  color: #52627b;
+
+  font-size: 13px;
+  line-height: 1.6;
+
+  overflow-wrap: anywhere;
 }
 
 .contactos-detalles svg {
   flex-shrink: 0;
-  color: #d49a00;
-  margin-top: 1px;
+  margin-top: 2px;
+
+  color: #c99a18;
 }
 
-.contactos-estado {
-  color: #64748b;
+.contactos-detalles a {
+  color: #173b79;
+  text-decoration: none;
 }
 
-.contactos-error {
-  color: #b42318;
+.contactos-detalles a:hover {
+  text-decoration: underline;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 800px) {
-  .contactos-cuadricula {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .contactos-pagina {
-    padding: 18px;
-  }
-
-  .contactos-encabezado h2 {
-    font-size: 22px;
-  }
-
-  .contactos-tarjeta {
-    padding: 18px;
-  }
-}
-/* BOTÓN DE WHATSAPP */
+/* ==========================================
+   BOTÓN WHATSAPP
+   ========================================== */
 
 .contactos-whatsapp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  align-self: flex-start;
   gap: 9px;
-  margin-top: 14px;
-  padding: 11px 16px;
-  border-radius: 11px;
+
+  width: auto;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  margin-top: 12px;
+  padding: 11px 20px;
+
+  border: 1px solid #168a4a;
+  border-radius: 10px;
+
   background: #168a4a;
   color: #ffffff;
+
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .contactos-whatsapp:hover {
   background: #116b3a;
+  border-color: #116b3a;
   color: #ffffff;
   transform: translateY(-1px);
 }
@@ -221,4 +305,243 @@
 .contactos-whatsapp:focus-visible {
   outline: 3px solid #96dcb2;
   outline-offset: 3px;
+}
+
+/* ==========================================
+   ESTADOS
+   ========================================== */
+
+.contactos-estado {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.contactos-error {
+  color: #b42318;
+  font-size: 13px;
+}
+
+/* ==========================================
+   RESPONSIVE TABLET
+   ========================================== */
+
+@media (max-width: 800px) {
+
+  .contactos-cuadricula {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .contactos-detalles {
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+  }
+
+}
+
+/* ==========================================
+   RESPONSIVE CELULARES
+   ========================================== */
+
+@media (max-width: 600px) {
+
+  .contactos-pagina {
+    padding: 16px 14px 30px;
+  }
+
+  .contactos-encabezado {
+    gap: 12px;
+    padding: 22px 18px;
+    border-radius: 15px;
+  }
+
+  .contactos-encabezado h2 {
+    font-size: 24px;
+  }
+
+  .contactos-encabezado p {
+    font-size: 12px;
+  }
+
+  .contactos-icono-principal {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .contactos-tarjeta {
+    padding: 22px 2px;
+  }
+
+  .contactos-tarjeta h3 {
+    font-size: 19px;
+  }
+
+  .contactos-cargo {
+    font-size: 13px;
+  }
+
+  .contactos-detalles {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .contactos-whatsapp {
+    width: 100%;
+    align-self: stretch;
+  }
+
+}
+
+/* ==========================================
+   ACCESIBILIDAD
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contactos-whatsapp {
+    transition: none;
+  }
+
+  .contactos-whatsapp:hover {
+    transform: none;
+  }
+
+}
+
+/* ==========================================
+   ACCIONES DEL DIRECTORIO
+   ========================================== */
+
+.contactos-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.contactos-acciones .contactos-whatsapp {
+  margin-top: 0;
+  align-self: auto;
+  min-height: 44px;
+}
+
+.contactos-accion-secundaria {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 44px;
+  padding: 11px 18px;
+  box-sizing: border-box;
+
+  border: 1px solid #cbd6e7;
+  border-radius: 10px;
+
+  background: transparent;
+  color: #173b79;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: background 0.2s ease;
+}
+
+.contactos-accion-secundaria:hover {
+  background: #edf3fc;
+  color: #173b79;
+}
+
+.contactos-accion-secundaria:focus-visible {
+  outline: 3px solid #a8c2e8;
+  outline-offset: 3px;
+}
+
+/* UBICACIÓN GENERAL */
+
+.contactos-ubicacion-general {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin-top: 10px;
+  padding: 14px 8px;
+
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.contactos-ubicacion-general svg {
+  flex-shrink: 0;
+  color: #c99a18;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 600px) {
+  .contactos-acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .contactos-acciones .contactos-whatsapp,
+  .contactos-accion-secundaria {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contactos-accion-secundaria {
+    transition: none;
+  }
+}
+/* ======================================
+   CONTACTOS - AJUSTE DE ESPACIADO
+   ====================================== */
+
+/* Reducir espacio debajo del encabezado */
+.contactos-encabezado {
+  margin-bottom: 18px;
+}
+
+/* Acercar el primer contacto al encabezado */
+.contactos-tarjeta:first-child {
+  padding-top: 0;
+}
+
+/* Reducir el espacio interno de cada contacto */
+.contactos-tarjeta {
+  gap: 7px;
+  padding: 16px 8px 20px;
+}
+
+/* Acercar la etiqueta al nombre */
+.contactos-tarjeta-superior {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+/* Compactar nombre y cargo */
+.contactos-tarjeta h3 {
+  margin: 0;
+}
+
+.contactos-cargo {
+  margin-bottom: 2px;
+}
+
+/* Reducir separación de los datos */
+.contactos-detalles {
+  margin-top: 4px;
+  padding-top: 12px;
+  row-gap: 10px;
+}
+
+/* Acercar los botones */
+.contactos-acciones {
+  margin-top: 8px;
 }

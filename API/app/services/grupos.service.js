@@ -15,8 +15,8 @@ const grupos = [
     nombre: 'Pastoral Juvenil',
     area: 'Pastoral',
     descripcion: 'Comunidad de jóvenes universitarios que participan en espacios de fe y convivencia.',
-    horario: null,
-    lugar: null,
+    horario: 'Viernes a la 1:00 p. m.',
+    lugar: 'Lugar variable',
     encargado: null,
     inscripcion: null
   },
@@ -25,9 +25,9 @@ const grupos = [
     nombre: 'Catequesis',
     area: 'Pastoral',
     descripcion: 'Espacio de formación y preparación para los sacramentos.',
-    horario: null,
-    lugar: null,
-    encargado: null,
+    horario: 'Miércoles 2:00 p. m. y jueves 3:00 p. m.',
+    lugar: 'Sala de audiovisuales',
+    encargado: 'Hermanas Misioneras y Dr. Ivis Romero',
     inscripcion: null
   }
 ]

@@ -1,0 +1,689 @@
+
+/* ==========================================
+   LUMEN UNICAH - CALENDARIO
+   DISEÑO DEFINITIVO Y UNIFICADO
+   ========================================== */
+
+/* CONTENEDOR PRINCIPAL */
+
+.calendario-pagina {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 28px 32px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* ==========================================
+   ENCABEZADO INSTITUCIONAL
+   ========================================== */
+
+.calendario-pagina .calendario-encabezado {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 20px !important;
+
+  width: 100%;
+  height: 176px !important;
+  min-height: 176px !important;
+  margin: 0 0 22px !important;
+  padding: 26px 30px !important;
+
+  box-sizing: border-box;
+  border: none;
+  border-radius: 18px;
+
+  background: linear-gradient(135deg, #092a80, #174ba0);
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.calendario-encabezado-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.calendario-pagina .calendario-etiqueta {
+  display: block;
+  width: fit-content;
+
+  margin: 0 0 10px !important;
+  padding-left: 10px;
+
+  border-left: 3px solid #ffce53;
+
+  color: #ffce53;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+}
+
+.calendario-pagina .calendario-encabezado h2 {
+  display: block !important;
+
+  margin: 0 0 8px !important;
+
+  color: #ffffff !important;
+  font-family: inherit;
+  font-size: 30px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  letter-spacing: normal;
+}
+
+.calendario-pagina .calendario-encabezado p {
+  margin: 0 !important;
+
+  color: #dce7ff !important;
+  font-size: 14px !important;
+  font-weight: 400;
+  line-height: 1.6 !important;
+}
+
+.calendario-icono-principal {
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  flex-shrink: 0;
+
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffce53;
+}
+
+/* ==========================================
+   PANEL PRINCIPAL
+   ========================================== */
+
+.calendario-panel {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  padding: 20px 22px;
+
+  border: 1px solid #e0e6f0;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgba(19, 45, 90, 0.04);
+}
+
+/* ==========================================
+   PESTAÑAS
+   ========================================== */
+
+.calendario-pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.calendario-pestanas button {
+  padding: 9px 14px;
+
+  border: 1px solid #d7e0ee;
+  border-radius: 10px;
+
+  background: #f6f8fc;
+  color: #244574;
+
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.calendario-pestanas button:hover {
+  background: #edf3fc;
+}
+
+.calendario-pestanas button.activo {
+  background: #173b79;
+  border-color: #173b79;
+  color: #ffffff;
+}
+
+.calendario-pestanas button:focus-visible {
+  outline: 3px solid #d6aa41;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   ENCABEZADO DEL MES
+   ========================================== */
+
+.calendario-mes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin-bottom: 18px;
+}
+
+.calendario-mes h3,
+.calendario-detalles h3 {
+  margin: 0;
+  color: #173b79;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.calendario-mes > span {
+  padding: 7px 12px;
+
+  border-radius: 20px;
+  background: #fff5d7;
+  color: #896000;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ==========================================
+   CALENDARIO + AGENDA LATERAL
+   ========================================== */
+
+.calendario-distribucion {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 30px;
+  align-items: start;
+
+  margin-top: 10px;
+}
+
+.calendario-columna-mes,
+.calendario-agenda-lateral {
+  min-width: 0;
+}
+
+/* ==========================================
+   CUADRÍCULA DEL CALENDARIO
+   ========================================== */
+
+.calendario-cuadricula {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.calendario-dia-semana {
+  display: grid;
+  place-items: center;
+
+  padding: 9px 0;
+
+  color: #66748c;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.calendario-dia,
+.calendario-celda-vacia {
+  min-width: 0;
+  min-height: 43px;
+}
+
+.calendario-dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  padding: 5px 2px;
+
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+
+  color: #253b5a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.calendario-dia:hover {
+  background: #edf3fc;
+}
+
+.calendario-dia.con-actividad {
+  background: #fff8e8;
+}
+
+.calendario-dia.seleccionado {
+  background: #173b79;
+  border-color: #173b79;
+  color: #ffffff;
+}
+
+.calendario-dia:focus-visible {
+  outline: 2px solid #c99a18;
+  outline-offset: 2px;
+}
+
+/* INDICADOR DE ACTIVIDAD */
+
+.calendario-punto {
+  display: inline-block;
+
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #e7a914;
+}
+
+.calendario-dia.seleccionado .calendario-punto {
+  background: #ffcf50;
+}
+
+/* LEYENDA */
+
+.calendario-leyenda {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin: 14px 0 0;
+
+  color: #69778d;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   AGENDA LATERAL SIN TARJETAS
+   ========================================== */
+
+.calendario-agenda-lateral {
+  border-left: 1px solid #e3e9f3;
+  padding-left: 25px;
+}
+
+.calendario-agenda-lateral h3 {
+  margin: 0 0 18px;
+
+  color: #173b79;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.calendario-lista {
+  display: grid;
+  gap: 20px;
+}
+
+.calendario-evento-lista {
+  min-width: 0;
+
+  padding: 0 0 0 14px;
+
+  border: none;
+  border-left: 3px solid #e4ac22;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+.calendario-tipo {
+  display: inline-block;
+  margin-bottom: 7px;
+
+  color: #365993;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.calendario-evento-lista h4 {
+  margin: 0 0 11px;
+
+  color: #173b79;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.calendario-evento-lista p {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+
+  margin: 7px 0;
+
+  color: #62718a;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.calendario-evento-lista p svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ==========================================
+   VISTAS SEMANALES Y PENDIENTES
+   ========================================== */
+
+.calendario-detalles {
+  display: grid;
+  gap: 16px;
+
+  margin-top: 18px;
+}
+
+.calendario-actividad {
+  min-width: 0;
+
+  padding: 18px 6px;
+
+  border: none;
+  border-bottom: 1px solid #dbe3ee;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
+}
+
+.calendario-actividad:last-of-type {
+  border-bottom: none;
+}
+
+.calendario-categoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  padding: 5px 10px;
+
+  border-radius: 20px;
+  background: #eaf1fc;
+  color: #214a92;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.calendario-categoria.pendiente {
+  background: #fff4d5;
+  color: #906000;
+}
+
+.calendario-actividad h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin: 12px 0;
+
+  color: #173b79;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.calendario-actividad p {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+
+  margin: 9px 0;
+
+  color: #52627b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.calendario-actividad p svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ==========================================
+   MENSAJES Y AVISOS
+   ========================================== */
+
+.calendario-aviso,
+.calendario-vacio {
+  color: #69778d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.calendario-pagina > .calendario-aviso {
+  margin-top: 20px;
+}
+
+/* ==========================================
+   TABLET
+   ========================================== */
+
+@media (max-width: 850px) {
+  .calendario-pagina {
+    padding: 18px;
+  }
+
+  .calendario-distribucion {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .calendario-agenda-lateral {
+    border-left: none;
+    border-top: 1px solid #e3e9f3;
+
+    padding-left: 0;
+    padding-top: 20px;
+  }
+}
+
+/* ==========================================
+   CELULAR
+   ========================================== */
+
+@media (max-width: 600px) {
+  .calendario-pagina {
+    padding: 12px;
+  }
+
+  .calendario-pagina .calendario-encabezado {
+    height: auto !important;
+    min-height: 145px !important;
+
+    padding: 20px !important;
+    gap: 12px !important;
+
+    border-radius: 16px;
+  }
+
+  .calendario-pagina .calendario-encabezado h2 {
+    font-size: 23px !important;
+  }
+
+  .calendario-pagina .calendario-encabezado p {
+    font-size: 12px !important;
+  }
+
+  .calendario-icono-principal {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 12px;
+  }
+
+  .calendario-panel {
+    padding: 16px 12px;
+  }
+
+  .calendario-pestanas {
+    gap: 6px;
+  }
+
+  .calendario-pestanas button {
+    flex: 1;
+    padding: 9px 7px;
+    font-size: 12px;
+  }
+
+  .calendario-mes h3 {
+    font-size: 18px;
+  }
+
+  .calendario-cuadricula {
+    gap: 3px;
+  }
+
+  .calendario-dia,
+  .calendario-celda-vacia {
+    min-height: 37px;
+  }
+
+  .calendario-dia {
+    font-size: 12px;
+  }
+
+  .calendario-agenda-lateral h3 {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================
+   MOVIMIENTO REDUCIDO
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .calendario-dia {
+    transition: none;
+  }
+}
+
+/* ==========================================
+   CALENDARIO - ENCABEZADO BASADO EN BIENESTAR
+   ========================================== */
+
+.calendario-pagina .calendario-hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  width: 100%;
+  height: 176px;
+  min-height: 176px;
+  box-sizing: border-box;
+
+  margin: 0 0 22px;
+  padding: 26px 30px;
+
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #092a80, #174ba0);
+
+  color: #ffffff;
+}
+
+.calendario-hero-texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.calendario-hero-etiqueta {
+  display: block;
+  width: fit-content;
+
+  margin-bottom: 10px;
+  padding-left: 10px;
+
+  border-left: 3px solid #ffce53;
+
+  color: #ffce53;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.2px;
+}
+
+.calendario-pagina .calendario-hero h2 {
+  display: block;
+  margin: 0 0 8px;
+
+  color: #ffffff;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+
+.calendario-pagina .calendario-hero p {
+  display: block;
+  margin: 0;
+
+  color: #dce7ff;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.calendario-hero-icono {
+  display: grid;
+  place-items: center;
+
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  flex-shrink: 0;
+
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #ffce53;
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+  .calendario-pagina .calendario-hero {
+    height: auto;
+    min-height: 145px;
+    padding: 20px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .calendario-pagina .calendario-hero h2 {
+    font-size: 23px;
+  }
+
+  .calendario-pagina .calendario-hero p {
+    font-size: 12px;
+  }
+
+  .calendario-hero-icono {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: 12px;
+  }
+}

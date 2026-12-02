@@ -7,7 +7,11 @@ import {
   BookOpen,
   HeartHandshake,
   Users,
-  Info
+  Info,
+  Mail,
+  MessageCircle,
+  CalendarDays,
+  ChevronDown
 } from 'lucide-react'
 
 import { obtenerServicios } from '../../api/servicios.api'
@@ -19,7 +23,7 @@ const iconosServicios = {
   'Formación humana': Users
 }
 
-function Pastoral() {
+function Pastoral({ onVerCalendario }) {
   const [servicios, setServicios] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState('')
@@ -76,33 +80,61 @@ function Pastoral() {
         </div>
       </header>
 
-      {/* RESUMEN */}
+     
+{/* INFORMACIÓN GENERAL */}
 
-      <div className="pastoral-resumen">
-        <article className="pastoral-resumen-card">
-          <div className="pastoral-resumen-titulo">
-            <BookOpen size={18} aria-hidden="true" />
-            <span>Servicios identificados</span>
-          </div>
+<section className="pastoral-informacion">
+  <h3>Información general</h3>
 
-          <strong>
-            {cargando ? '...' : error ? '—' : servicios.length}
-          </strong>
+  <div className="pastoral-informacion-grid">
 
-          <small>Información preliminar de Pastoral</small>
-        </article>
-
-        <article className="pastoral-resumen-card">
-          <div className="pastoral-resumen-titulo">
-            <MapPin size={18} aria-hidden="true" />
-            <span>Ubicación de atención</span>
-          </div>
-
-          <strong className="pastoral-ubicacion">Edificio B</strong>
-
-          <small>Oficina de Bienestar y Pastoral</small>
-        </article>
+    <div className="pastoral-informacion-item">
+      <MapPin size={19} aria-hidden="true" />
+      <div>
+        <span>Ubicación</span>
+        <strong>
+          Oficina de Bienestar y Pastoral, Edificio B
+        </strong>
       </div>
+    </div>
+
+    <div className="pastoral-informacion-item">
+      <Clock size={19} aria-hidden="true" />
+      <div>
+        <span>Horario de atención</span>
+        <strong>
+          Lunes a viernes, 8:00 a. m. – 4:00 p. m.
+        </strong>
+      </div>
+    </div>
+
+    <div className="pastoral-informacion-item">
+      <Mail size={19} aria-hidden="true" />
+      <div>
+        <span>Correo electrónico</span>
+        <a href="mailto:pastoralsa@unicah.edu">
+          pastoralsa@unicah.edu
+        </a>
+      </div>
+    </div>
+
+    <div className="pastoral-informacion-item">
+      <MessageCircle size={19} aria-hidden="true" />
+      <div>
+        <span>Teléfono / WhatsApp</span>
+        <a
+          href="https://wa.me/50497000774"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          +504 9700-0774
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 
       {/* LISTA DE SERVICIOS */}
 
@@ -121,49 +153,109 @@ function Pastoral() {
         </p>
       )}
 
-      {!cargando && !error && (
-        <div className="pastoral-servicios">
-          {servicios.map(servicio => {
-            const Icono = iconosServicios[servicio.nombre] || Church
+      
+{!cargando && !error && (
+  <div className="pastoral-servicios">
+    {servicios.map(servicio => {
+      const Icono =
+        iconosServicios[servicio.nombre] || Church
 
-            return (
-              <article className="pastoral-servicio" key={servicio.id}>
-                <div className="pastoral-servicio-icono">
-                  <Icono size={23} aria-hidden="true" />
-                </div>
+      return (
+        <details
+          className="pastoral-servicio"
+          key={servicio.id}
+        >
+          <summary className="pastoral-servicio-resumen">
+            <span className="pastoral-servicio-nombre">
+              <Icono size={21} aria-hidden="true" />
+              {servicio.nombre}
+            </span>
 
-                <h4>{servicio.nombre}</h4>
-                <p>{servicio.descripcion}</p>
+            <ChevronDown
+              size={19}
+              className="pastoral-servicio-flecha"
+              aria-hidden="true"
+            />
+          </summary>
 
-                <div className="pastoral-servicio-detalles">
-                  <div>
-                    <Clock size={15} aria-hidden="true" />
-                    <span>{servicio.horario || 'Horario por confirmar'}</span>
-                  </div>
+          <div className="pastoral-servicio-contenido">
+            <p>{servicio.descripcion}</p>
 
-                  <div>
-                    <MapPin size={15} aria-hidden="true" />
-                    <span>
-                      {servicio.ubicacion || 'Ubicación por confirmar'}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            )
-          })}
+            <div className="pastoral-servicio-detalles">
+              <div>
+                <Clock size={16} aria-hidden="true" />
+                <span>
+                  {servicio.horario ||
+                    'Horario por confirmar'}
+                </span>
+              </div>
 
-          {servicios.length === 0 && (
-            <p className="pastoral-mensaje">
-              Aún no hay servicios publicados.
-            </p>
-          )}
-        </div>
-      )}
+              <div>
+                <MapPin size={16} aria-hidden="true" />
+                <span>
+                  {servicio.ubicacion ||
+                    'Ubicación por confirmar'}
+                </span>
+              </div>
+            </div>
+          </div>
+        </details>
+      )
+    })}
 
-      <p className="pastoral-nota">
-        <Info size={16} aria-hidden="true" />
-        Los horarios y requisitos deben confirmarse con Pastoral.
+    {servicios.length === 0 && (
+      <p className="pastoral-mensaje">
+        Aún no hay servicios publicados.
       </p>
+    )}
+  </div>
+)}
+
+
+     
+<section className="pastoral-acciones">
+  <h3>¿Necesitas orientación?</h3>
+
+  <p>
+    Comunícate con Pastoral Universitaria o consulta
+    las próximas actividades del campus.
+  </p>
+
+  <div className="pastoral-acciones-botones">
+    <a
+      href="mailto:pastoralsa@unicah.edu"
+      className="pastoral-accion principal"
+    >
+      <Mail size={18} />
+      Enviar correo
+    </a>
+
+    <a
+      href="https://wa.me/50497000774"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="pastoral-accion secundaria"
+    >
+      <MessageCircle size={18} />
+      WhatsApp
+    </a>
+
+    <button
+      type="button"
+      className="pastoral-accion secundaria"
+      onClick={onVerCalendario}
+      disabled={!onVerCalendario}
+    >
+      <CalendarDays size={18} />
+      Ver calendario
+    </button>
+  </div>
+</section>
+
+<p className="pastoral-nota">
+  <Info size={16} aria-hidden="true" />
+  Los horarios y requisitos deben confirmarse con Pastoral.
+</p>
 
     </section>
   )
