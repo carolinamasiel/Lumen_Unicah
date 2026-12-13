@@ -116,11 +116,22 @@ const historial = mensajes
     'hablar con un sacerdote'
   ].some(frase => textoNormalizado.includes(frase))
   // SOLICITUD DE BECA: mostrar opciones dentro del chat
-  const esSolicitudBeca =
+  
+const preguntaSobreFormulario =
+  /\b(formulario|formularios|reg-ps\.?206)\b/.test(textoNormalizado)
+
+const accionSobreBeca =
+  /\b(solicitar|solicito|solicitud|tramitar|tramite|llenar|llenarlo|rellenar|descargar|descarga|preparar|preparo)\b/.test(
+    textoNormalizado
+  )
+
+const esSolicitudBeca =
+  preguntaSobreFormulario ||
+  (
     /\bbecas?\b/.test(textoNormalizado) &&
-    /(solicit|solicitud|llen|formular|descarg|complet|tramitar|prepar|ayud)/.test(
-      textoNormalizado
-    )
+    accionSobreBeca
+  )
+
 
   if (esSolicitudBeca) {
     setMensajes(anteriores => [
@@ -129,15 +140,23 @@ const historial = mensajes
         tipo: 'usuario',
         texto: mensaje
       },
-      {
-        tipo: 'bot',
-        texto:
-          '¡Claro! 💙💛 Puedo ayudarte con la solicitud de beca REG-PS.206.\n\n' +
-          'Elige si prefieres descargar el formulario vacío ' +
-          'o completarlo aquí mismo con LUMEN.',
-        opcionesBeca: true,
-        formularioAbierto: false
-      }
+      
+{
+  tipo: 'bot',
+  texto:
+    '¡Claro! 💙💛 Te explicaré cómo preparar tu solicitud de beca en UNICAH.\n\n' +
+    '**Pasos para preparar tu solicitud:**\n\n' +
+    '1. **Conoce las becas disponibles.** Revisa los beneficios y requisitos de cada modalidad para identificar cuál corresponde a tu situación.\n\n' +
+    '2. **Prepara el formulario REG-PS.206.** Puedes descargarlo vacío para llenarlo por tu cuenta o completarlo directamente con LUMEN.\n\n' +
+    '3. **Reúne los documentos de respaldo.** Los requisitos dependen del tipo de beca que selecciones. LUMEN puede orientarte sobre los documentos que debes preparar.\n\n' +
+    '4. **Revisa y firma tu solicitud.** Comprueba que la información sea correcta y completa las firmas correspondientes.\n\n' +
+    '5. **Entrega tu expediente a Bienestar Universitario.** Presenta el formulario y sus documentos de respaldo siguiendo las indicaciones de Bienestar y de la Lic. Julissa.\n\n' +
+    '**Importante:** descargar o llenar el formulario en LUMEN **no significa que ya lo enviaste** ni que Bienestar lo recibió.\n\n' +
+    '**¿Cómo deseas preparar tu formulario?** Elige una de estas dos opciones:',
+  opcionesBeca: true,
+  formularioAbierto: false
+}
+
     ])
 
     setPregunta('')
@@ -326,7 +345,8 @@ const historial = mensajes
                   
 <div className={`mensaje ${mensaje.tipo}`}>
   {mensaje.tipo === 'bot' ? (
-    <ReactMarkdown
+    <div className={mensaje.opcionesBeca ? 'mensaje-beca-pasos' : ''}>
+  <ReactMarkdown
   components={{
     a: ({ href, children }) => {
       if (
@@ -348,7 +368,8 @@ const historial = mensajes
   }}
 >
   {mensaje.texto}
-</ReactMarkdown>
+  </ReactMarkdown>
+</div>
     ) : (
     mensaje.texto
   )}

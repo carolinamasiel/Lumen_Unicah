@@ -1202,8 +1202,8 @@
 /* Formato Markdown de respuestas de LUMEN */
 
 .mensaje.bot p {
-  margin: 0 0 10px;
-  line-height: 1.6;
+  margin: 0 0 8px;
+  line-height: 1.55;
 }
 
 .mensaje.bot p:last-child {
@@ -1217,7 +1217,7 @@
 }
 
 .mensaje.bot li {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 
 .mensaje.bot strong {
@@ -1724,3 +1724,34 @@
   }
 
 }
+
+/* Espaciado de listas en las respuestas de LUMEN */
+
+
+/* Espaciado compacto de listas del asistente */
+
+.mensaje.bot :is(ul, ol) {
+  margin-block: 6px !important;
+  padding-left: 24px;
+}
+
+.mensaje.bot li {
+  margin-block: 0 5px !important;
+  padding-block: 0 !important;
+  line-height: 1.5;
+}
+
+.mensaje.bot li > p {
+  margin-block: 0 !important;
+  padding-block: 0 !important;
+  line-height: 1.5;
+}
+
+.mensaje.bot li > :is(ul, ol) {
+  margin-block: 3px 5px !important;
+}
+
+.mensaje.bot li > :is(ul, ol) > li {
+  margin-bottom: 4px !important;
+}
+

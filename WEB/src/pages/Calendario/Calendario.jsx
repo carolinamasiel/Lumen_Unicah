@@ -1,160 +1,167 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   CalendarDays,
   Clock,
   MapPin,
   UserRound,
   BookOpen,
-  AlertCircle
+  AlertCircle,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react'
 
 import './Calendario.css'
 
-// Fechas del plan de Pastoral, III período 2026.
-// Los horarios no proporcionados se mantienen por confirmar.
-const actividades = [
-  {
-    fecha: '2026-12-01',
-    titulo: 'Eucaristía con motivo de la graduación',
-    hora: 'Por confirmar',
-    lugar: 'Por confirmar',
-    responsable: 'Pastoral de Liturgia',
-    categoria: 'Pastoral general'
-  },
-  {
-    fecha: '2026-12-04',
-    titulo: 'Evangelización universitaria y testimonio cristiano',
-    hora: '1:00 p. m.',
-    lugar: 'Área verde cerca de la cafetería',
-    responsable: 'Sor Lucía',
-    categoria: 'Pastoral Juvenil'
-  },
-  {
-    fecha: '2026-12-04',
-    titulo: 'Taller de misiones',
-    hora: 'Por confirmar',
-    lugar: 'Por confirmar',
-    responsable: 'Pastoral de Evangelización',
-    categoria: 'Pastoral general'
-  },
-  {
-    fecha: '2026-12-05',
-    titulo: 'Misión',
-    hora: 'Por confirmar',
-    lugar: 'Por confirmar',
-    responsable: 'Pastoral de Evangelización',
-    categoria: 'Pastoral general'
-  },
-  {
-    fecha: '2026-12-11',
-    titulo: 'Un año para agradecer y crecer',
-    hora: '1:00 p. m.',
-    lugar: 'Aula pastoral 1212, edificio A',
-    responsable: 'Sor Lucía y jóvenes del Consejo PJU',
-    categoria: 'Pastoral Juvenil'
-  },
-  {
-    fecha: '2026-12-11',
-    titulo: 'Posada navideña',
-    hora: 'Por confirmar',
-    lugar: 'Por confirmar',
-    responsable: 'Pastoral Universitaria',
-    categoria: 'Pastoral general'
-  },
-  {
-    fecha: '2026-12-18',
-    titulo: 'Convivio de Adviento',
-    hora: 'Por confirmar',
-    lugar: 'Por confirmar',
-    responsable: 'Dirección',
-    categoria: 'Pastoral general'
-  }
-]
-
-const actividadesSemanales = [
-  {
-    titulo: 'Catequesis',
-    horario: 'Miércoles · 2:00 p. m. / Jueves · 3:00 p. m.',
-    lugar: 'Sala de audiovisuales',
-    responsable: 'Hermanas Misioneras y PhD. Ivis Romero'
-  },
-  {
-    titulo: 'Grupo de oración «Ven y verás»',
-    horario: 'Viernes · 11:00 a. m.',
-    lugar: 'Por confirmar',
-    responsable: 'Sor Catalina'
-  }
-]
-
-const pendientes = [
-  {
-    titulo: 'Dramatización para la posada navideña',
-    fecha: '11 de diciembre de 2026',
-    descripcion:
-      'Actividad pendiente de preparación por Pastoral Juvenil Universitaria.',
-    hora: 'Por confirmar',
-    lugar: 'Por confirmar'
-  }
-]
-
 const diasSemana = ['L', 'M', 'M', 'J', 'V', 'S', 'D']
 
-const fechaCalendario = new Date(2026, 11, 1)
-const anio = fechaCalendario.getFullYear()
-const mes = fechaCalendario.getMonth()
-
-// Convertimos el domingo de JavaScript en último día
-// para que la semana comience en lunes.
-const primerDia = (fechaCalendario.getDay() + 6) % 7
-const cantidadDias = new Date(anio, mes + 1, 0).getDate()
-
-const celdasCalendario = [
-  ...Array(primerDia).fill(null),
-  ...Array.from({ length: cantidadDias }, (_, i) => i + 1)
+const meses = [
+  'enero', 'febrero', 'marzo', 'abril',
+  'mayo', 'junio', 'julio', 'agosto',
+  'septiembre', 'octubre', 'noviembre', 'diciembre'
 ]
+
+const datosVacios = {
+  periodo: 'III período 2026',
+  actividades: [],
+  actividadesSemanales: [],
+  pendientes: []
+}
 
 function Calendario() {
   const [vista, setVista] = useState('calendario')
+  const [mesActual, setMesActual] = useState(11)
   const [diaSeleccionado, setDiaSeleccionado] = useState(4)
 
-  const obtenerFecha = dia =>
-    `2026-12-${String(dia).padStart(2, '0')}`
+  const [calendario, setCalendario] = useState(datosVacios)
+  const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState('')
 
-  const actividadesDelDia = actividades.filter(
+  useEffect(() => {
+    const controlador = new AbortController()
+
+    async function cargarCalendario() {
+      try {
+        const respuesta = await fetch('/api/calendario', {
+          signal: controlador.signal
+        })
+
+        if (!respuesta.ok) {
+          throw new Error(
+            `Error HTTP ${respuesta.status}`
+          )
+        }
+
+        const resultado = await respuesta.json()
+
+        if (
+          !resultado ||
+          !Array.isArray(resultado.actividades) ||
+          !Array.isArray(resultado.actividadesSemanales) ||
+          !Array.isArray(resultado.pendientes)
+        ) {
+          throw new Error(
+            'El calendario recibido no tiene el formato esperado.'
+          )
+        }
+
+        if (!controlador.signal.aborted) {
+          setCalendario({
+            periodo: resultado.periodo || 'III período 2026',
+            actividades: resultado.actividades,
+            actividadesSemanales: resultado.actividadesSemanales,
+            pendientes: resultado.pendientes
+          })
+          setError('')
+        }
+      } catch (err) {
+        if (!controlador.signal.aborted) {
+          console.error('Error al cargar el calendario:', err)
+          setError(
+            'No se pudieron cargar las actividades. Comprueba que el servidor esté funcionando.'
+          )
+        }
+      } finally {
+        if (!controlador.signal.aborted) {
+          setCargando(false)
+        }
+      }
+    }
+
+    cargarCalendario()
+
+    return () => controlador.abort()
+  }, [])
+
+  const anio = 2026
+  const nombreMes = meses[mesActual]
+  const mesTitulo =
+    nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1)
+
+  const fechaCalendario = new Date(anio, mesActual, 1)
+
+  // Convertir domingo en último día de la semana.
+  const primerDia = (fechaCalendario.getDay() + 6) % 7
+
+  const cantidadDias = new Date(
+    anio,
+    mesActual + 1,
+    0
+  ).getDate()
+
+  const celdasCalendario = [
+    ...Array(primerDia).fill(null),
+    ...Array.from(
+      { length: cantidadDias },
+      (_, indice) => indice + 1
+    )
+  ]
+
+  const obtenerFecha = dia =>
+    `${anio}-${String(mesActual + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`
+
+  const actividadesDelDia = calendario.actividades.filter(
     actividad =>
       actividad.fecha === obtenerFecha(diaSeleccionado)
   )
 
   const tieneActividad = dia =>
-    actividades.some(
+    calendario.actividades.some(
       actividad => actividad.fecha === obtenerFecha(dia)
     )
 
+  const cambiarMes = direccion => {
+    const siguiente = mesActual + direccion
+
+    // III período académico 2026.
+    if (siguiente < 8 || siguiente > 11) {
+      return
+    }
+
+    setMesActual(siguiente)
+    setDiaSeleccionado(1)
+  }
+
   return (
     <section className="calendario-pagina">
-      
+      <header className="calendario-hero">
+        <div className="calendario-hero-texto">
+          <span className="calendario-hero-etiqueta">
+            LUMEN UNICAH / CAMPUS SANTIAGO APÓSTOL
+          </span>
 
-<header className="calendario-hero">
-  <div className="calendario-hero-texto">
-    <span className="calendario-hero-etiqueta">
-      LUMEN UNICAH / CAMPUS SANTIAGO APÓSTOL
-    </span>
+          <h2>Calendario de actividades</h2>
 
-    <h2>Calendario de actividades</h2>
+          <p>
+            Encuentra las actividades de Bienestar y
+            Pastoral Universitaria.
+          </p>
+        </div>
 
-    <p>
-      Encuentra las actividades de Bienestar y
-      Pastoral Universitaria.
-    </p>
-  </div>
-
-  <div className="calendario-hero-icono">
-    <CalendarDays size={28} aria-hidden="true" />
-  </div>
-</header>
-
-
+        <div className="calendario-hero-icono">
+          <CalendarDays size={28} aria-hidden="true" />
+        </div>
+      </header>
 
       <div className="calendario-panel">
         <div
@@ -187,190 +194,251 @@ function Calendario() {
           </button>
         </div>
 
-        
-{vista === 'calendario' && (
-  <>
-    <div className="calendario-mes">
-      <h3>Diciembre 2026</h3>
-      <span>III período 2026</span>
-    </div>
-
-    <div className="calendario-distribucion">
-
-      {/* CALENDARIO A LA IZQUIERDA */}
-      <div className="calendario-columna-mes">
-        <div className="calendario-cuadricula">
-          {diasSemana.map((nombre, indice) => (
-            <div
-              key={`dia-${indice}`}
-              className="calendario-dia-semana"
-            >
-              {nombre}
-            </div>
-          ))}
-
-          {celdasCalendario.map((dia, indice) =>
-            dia === null ? (
-              <div
-                key={`vacio-${indice}`}
-                className="calendario-celda-vacia"
-              />
-            ) : (
-              <button
-                key={dia}
-                type="button"
-                aria-label={`Seleccionar ${dia} de diciembre`}
-                aria-pressed={diaSeleccionado === dia}
-                className={[
-                  'calendario-dia',
-                  diaSeleccionado === dia
-                    ? 'seleccionado'
-                    : '',
-                  tieneActividad(dia)
-                    ? 'con-actividad'
-                    : ''
-                ].join(' ')}
-                onClick={() => setDiaSeleccionado(dia)}
-              >
-                <span>{dia}</span>
-
-                {tieneActividad(dia) && (
-                  <span
-                    className="calendario-punto"
-                    aria-hidden="true"
-                  />
-                )}
-              </button>
-            )
-          )}
-        </div>
-
-        <p className="calendario-leyenda">
-          <span className="calendario-punto" />
-          Días con actividades programadas
-        </p>
-      </div>
-
-      {/* AGENDA A LA DERECHA */}
-      <div className="calendario-agenda-lateral">
-        <h3>
-          Agenda · {diaSeleccionado} de diciembre
-        </h3>
-
-        {actividadesDelDia.length === 0 ? (
-          <p className="calendario-vacio">
-            No hay actividades registradas para este día.
+        {cargando && (
+          <p
+            className="calendario-aviso"
+            role="status"
+          >
+            Cargando actividades del calendario...
           </p>
-        ) : (
-          <div className="calendario-lista">
-            {actividadesDelDia.map(actividad => (
-              <article
-                key={`${actividad.fecha}-${actividad.titulo}`}
-                className="calendario-evento-lista"
-              >
-                <span className="calendario-tipo">
-                  {actividad.categoria}
-                </span>
-
-                <h4>{actividad.titulo}</h4>
-
-                <p>
-                  <Clock size={15} />
-                  {actividad.hora}
-                </p>
-
-                <p>
-                  <MapPin size={15} />
-                  {actividad.lugar}
-                </p>
-
-                <p>
-                  <UserRound size={15} />
-                  {actividad.responsable}
-                </p>
-              </article>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  </>
-)}
-
-
-        {vista === 'semanales' && (
-          <div className="calendario-detalles">
-            <h3>Actividades semanales</h3>
-
-            {actividadesSemanales.map(actividad => (
-              <article
-                key={actividad.titulo}
-                className="calendario-actividad"
-              >
-                <span className="calendario-categoria">
-                  Actividad continua
-                </span>
-
-                <h4>
-                  <BookOpen size={19} />
-                  {actividad.titulo}
-                </h4>
-
-                <p>
-                  <Clock size={17} />
-                  {actividad.horario}
-                </p>
-
-                <p>
-                  <MapPin size={17} />
-                  {actividad.lugar}
-                </p>
-
-                <p>
-                  <UserRound size={17} />
-                  {actividad.responsable}
-                </p>
-              </article>
-            ))}
-
-            <p className="calendario-aviso">
-              Horarios correspondientes al plan del
-              III período 2026. Confirma su continuidad
-              con Pastoral Universitaria.
-            </p>
-          </div>
         )}
 
-        {vista === 'pendientes' && (
-          <div className="calendario-detalles">
-            <h3>Actividades pendientes</h3>
+        {error && (
+          <p
+            className="calendario-aviso"
+            role="alert"
+          >
+            {error}
+          </p>
+        )}
 
-            {pendientes.map(actividad => (
-              <article
-                key={actividad.titulo}
-                className="calendario-actividad"
-              >
-                <span className="calendario-categoria pendiente">
-                  <AlertCircle size={14} />
-                  Pendiente de preparación
-                </span>
+        {!cargando && !error && (
+          <>
+            {vista === 'calendario' && (
+              <>
+                <div className="calendario-mes">
+                  <div className="calendario-navegacion">
+                    <button
+                      type="button"
+                      onClick={() => cambiarMes(-1)}
+                      disabled={mesActual === 8}
+                      aria-label="Mes anterior"
+                    >
+                      <ChevronLeft size={20} />
+                    </button>
 
-                <h4>{actividad.titulo}</h4>
+                    <h3>
+                      {mesTitulo} {anio}
+                    </h3>
 
-                <p>{actividad.descripcion}</p>
-                <p>Fecha: {actividad.fecha}</p>
-                <p>Hora: {actividad.hora}</p>
-                <p>Lugar: {actividad.lugar}</p>
-              </article>
-            ))}
-          </div>
+                    <button
+                      type="button"
+                      onClick={() => cambiarMes(1)}
+                      disabled={mesActual === 11}
+                      aria-label="Mes siguiente"
+                    >
+                      <ChevronRight size={20} />
+                    </button>
+                  </div>
+
+                  <span>{calendario.periodo}</span>
+                </div>
+
+                <div className="calendario-distribucion">
+                  {/* CALENDARIO A LA IZQUIERDA */}
+                  <div className="calendario-columna-mes">
+                    <div className="calendario-cuadricula">
+                      {diasSemana.map((nombre, indice) => (
+                        <div
+                          key={`dia-${indice}`}
+                          className="calendario-dia-semana"
+                        >
+                          {nombre}
+                        </div>
+                      ))}
+
+                      {celdasCalendario.map((dia, indice) =>
+                        dia === null ? (
+                          <div
+                            key={`vacio-${indice}`}
+                            className="calendario-celda-vacia"
+                          />
+                        ) : (
+                          <button
+                            key={dia}
+                            type="button"
+                            aria-label={`Seleccionar ${dia} de ${nombreMes}`}
+                            aria-pressed={diaSeleccionado === dia}
+                            className={[
+                              'calendario-dia',
+                              diaSeleccionado === dia
+                                ? 'seleccionado'
+                                : '',
+                              tieneActividad(dia)
+                                ? 'con-actividad'
+                                : ''
+                            ].join(' ')}
+                            onClick={() =>
+                              setDiaSeleccionado(dia)
+                            }
+                          >
+                            <span>{dia}</span>
+
+                            {tieneActividad(dia) && (
+                              <span
+                                className="calendario-punto"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </button>
+                        )
+                      )}
+                    </div>
+
+                    <p className="calendario-leyenda">
+                      <span className="calendario-punto" />
+                      Días con actividades programadas
+                    </p>
+                  </div>
+
+                  {/* AGENDA A LA DERECHA */}
+                  <div className="calendario-agenda-lateral">
+                    <h3>
+                      Agenda · {diaSeleccionado} de {nombreMes}
+                    </h3>
+
+                    {actividadesDelDia.length === 0 ? (
+                      <p className="calendario-vacio">
+                        No hay actividades registradas
+                        para este día.
+                      </p>
+                    ) : (
+                      <div className="calendario-lista">
+                        {actividadesDelDia.map(
+                          (actividad, indice) => (
+                            <article
+                              key={`${actividad.fecha}-${actividad.titulo}-${indice}`}
+                              className="calendario-evento-lista"
+                            >
+                              <span className="calendario-tipo">
+                                {actividad.categoria}
+                              </span>
+
+                              <h4>{actividad.titulo}</h4>
+
+                              <p>
+                                <Clock size={15} />
+                                {actividad.hora || 'Por confirmar'}
+                              </p>
+
+                              <p>
+                                <MapPin size={15} />
+                                {actividad.lugar || 'Por confirmar'}
+                              </p>
+
+                              <p>
+                                <UserRound size={15} />
+                                {actividad.responsable || 'Por confirmar'}
+                              </p>
+                            </article>
+                          )
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {vista === 'semanales' && (
+              <div className="calendario-detalles">
+                <h3>Actividades semanales</h3>
+
+                {calendario.actividadesSemanales.length === 0 ? (
+                  <p>No hay actividades semanales registradas.</p>
+                ) : (
+                  calendario.actividadesSemanales.map(
+                    (actividad, indice) => (
+                      <article
+                        key={`${actividad.titulo}-${indice}`}
+                        className="calendario-actividad"
+                      >
+                        <span className="calendario-categoria">
+                          Actividad continua
+                        </span>
+
+                        <h4>
+                          <BookOpen size={19} />
+                          {actividad.titulo}
+                        </h4>
+
+                        <p>
+                          <Clock size={17} />
+                          {actividad.horario || 'Por confirmar'}
+                        </p>
+
+                        <p>
+                          <MapPin size={17} />
+                          {actividad.lugar || 'Por confirmar'}
+                        </p>
+
+                        <p>
+                          <UserRound size={17} />
+                          {actividad.responsable || 'Por confirmar'}
+                        </p>
+                      </article>
+                    )
+                  )
+                )}
+
+                <p className="calendario-aviso">
+                  Horarios correspondientes al plan del
+                  III período 2026. Confirma su continuidad
+                  con Pastoral Universitaria.
+                </p>
+              </div>
+            )}
+
+            {vista === 'pendientes' && (
+              <div className="calendario-detalles">
+                <h3>Actividades pendientes</h3>
+
+                {calendario.pendientes.length === 0 ? (
+                  <p>No hay actividades pendientes registradas.</p>
+                ) : (
+                  calendario.pendientes.map(
+                    (actividad, indice) => (
+                      <article
+                        key={`${actividad.titulo}-${indice}`}
+                        className="calendario-actividad"
+                      >
+                        <span className="calendario-categoria pendiente">
+                          <AlertCircle size={14} />
+                          Pendiente de preparación
+                        </span>
+
+                        <h4>{actividad.titulo}</h4>
+
+                        <p>{actividad.descripcion}</p>
+                        <p>Fecha: {actividad.fecha}</p>
+                        <p>Hora: {actividad.hora || 'Por confirmar'}</p>
+                        <p>Lugar: {actividad.lugar || 'Por confirmar'}</p>
+                      </article>
+                    )
+                  )
+                )}
+              </div>
+            )}
+          </>
         )}
       </div>
 
       <p className="calendario-aviso">
-        Programación del III período 2026. Las actividades
-        pueden estar sujetas a cambios; confirma los
-        detalles con Pastoral Universitaria.
+        Programación del III período 2026.
+        Las actividades registradas no confirman
+        necesariamente su realización y pueden
+        haber estado sujetas a cambios.
+        Confirma los detalles con Pastoral Universitaria.
       </p>
     </section>
   )

@@ -199,3 +199,52 @@
   margin-top: 4px;
   padding-top: 10px;
 }
+
+
+/* BOTÓN DE WHATSAPP - GRUPOS Y COMUNIDADES */
+
+.grupos-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 18px;
+  padding: 11px 17px;
+
+  background: #168345;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+
+  transition: background 0.2s ease;
+}
+
+.grupos-whatsapp:hover {
+  background: #116b38;
+  color: #ffffff;
+}
+
+.grupos-whatsapp:focus-visible {
+  outline: 3px solid #ffbd16;
+  outline-offset: 3px;
+}
+
+.grupos-whatsapp svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .grupos-whatsapp {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}

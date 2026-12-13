@@ -687,3 +687,43 @@
     border-radius: 12px;
   }
 }
+
+/* NAVEGACIÓN ENTRE MESES */
+
+.calendario-navegacion {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.calendario-navegacion h3 {
+  margin: 0;
+}
+
+.calendario-navegacion button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid #d7e1ef;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #174ba0;
+  cursor: pointer;
+}
+
+.calendario-navegacion button:hover:not(:disabled) {
+  background: #edf3ff;
+}
+
+.calendario-navegacion button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.calendario-navegacion button:focus-visible {
+  outline: 3px solid #ffbd16;
+  outline-offset: 2px;
+}

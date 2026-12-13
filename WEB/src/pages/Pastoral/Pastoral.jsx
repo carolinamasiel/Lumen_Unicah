@@ -222,13 +222,7 @@ function Pastoral({ onVerCalendario }) {
   </p>
 
   <div className="pastoral-acciones-botones">
-    <a
-      href="mailto:pastoralsa@unicah.edu"
-      className="pastoral-accion principal"
-    >
-      <Mail size={18} />
-      Enviar correo
-    </a>
+    
 
     <a
       href="https://wa.me/50497000774"

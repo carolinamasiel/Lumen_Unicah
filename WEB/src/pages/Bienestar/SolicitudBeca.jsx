@@ -1,5 +1,5 @@
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import PizZip from 'pizzip'
 import Docxtemplater from 'docxtemplater'
 
@@ -47,10 +47,12 @@ const opcionesCampus = [
 ]
 
 const opcionesBecas = [
-  'Excelencia académica – Beca completa 100% (primer lugar)',
-  'Excelencia académica – Beca completa 100% (segundo lugar, primer lugar declinó)',
-  'Excelencia académica – Media beca 50%',
-  'Excelencia académica – Beca 25% (tercer lugar)',
+ 
+'Excelencia académica – Beca completa 100% (primer lugar, licenciaturas e ingenierías)',
+'Excelencia académica – Media beca 50% (primer lugar, Medicina y Cirugía o Cirugía Dental)',
+'Excelencia académica – Media beca 50% (segundo lugar, licenciaturas e ingenierías)',
+'Excelencia académica – Cuarto de beca 25% (tercer lugar)',
+
   'Beca Solidaridad (fondo recuperable) – Total',
   'Beca Solidaridad (fondo recuperable) – Media beca 50%',
   'Beca 25% – Graduados UNICAH',
@@ -148,6 +150,127 @@ const secciones = [
   }
 ]
 
+const informacionBecas = {
+  excelencia: {
+    documentos: [
+      'Constancia original del centro educativo que acredite el lugar obtenido en la promoción.',
+      'Constancia original firmada por el párroco o la iglesia a la que asiste.'
+    ],
+    condiciones: [
+      'Cumplir los requisitos de admisión.',
+      'Ingresar en el período académico inmediato a la graduación de secundaria.',
+      'Para mantener la beca: índice académico mínimo de 85%, práctica obligatoria y graduación dentro del tiempo del plan de estudios.'
+    ]
+  },
+
+  graduados: {
+    documentos: [
+      'Documento que acredite la condición de egresado o graduado UNICAH.',
+      'Para hijos de graduados: partida de nacimiento del aspirante y copia del DNI del padre o madre graduado.'
+    ],
+    condiciones: [
+      'No requiere índice académico para solicitar o mantener este beneficio.'
+    ]
+  },
+
+  familiar: {
+    documentos: [
+      'Partidas de nacimiento para acreditar el parentesco.'
+    ],
+    condiciones: [
+      'Contar con dos o más hijos activos en UNICAH, o que alguno sea graduado de la institución.',
+      'El padre o la madre puede formar parte del núcleo familiar beneficiado.',
+      'No requiere índice académico para solicitud ni mantenimiento.'
+    ]
+  },
+
+  acutis: {
+    documentos: [],
+    condiciones: [
+      'Aplica a estudiantes de pregrado y postgrado en modalidad virtual o a distancia del Campus San Carlo Acutis.',
+      'Confirmar desde la inscripción la matrícula de asignaturas en estas modalidades.',
+      'No requiere índice académico para solicitud ni mantenimiento.',
+      'Se mantiene mientras el estudiante continúe matriculado en la modalidad correspondiente.',
+      'No aplica a programas del área de salud.'
+    ]
+  },
+
+  deportiva: {
+    documentos: [
+      'Constancias originales de trayectoria y nivel deportivo firmadas por la liga federada.',
+      'Documentación de premios internacionales, cuando corresponda.'
+    ],
+    condiciones: [
+      'Ser estudiante de primer ingreso o reingreso y cumplir los requisitos de admisión.',
+      'Mantener índice académico mínimo de 80%.',
+      'Participar en actividades deportivas, representativas e institucionales requeridas.',
+      'Los cupos son limitados por campus.'
+    ]
+  },
+
+  solidaridad: {
+    documentos: [
+      'Constancia de parroquia.',
+      'Documentación de dos avales solidarios que acrediten solvencia económica y récord crediticio.'
+    ],
+    condiciones: [
+      'Ser hondureño por nacimiento y mantener índice académico mínimo de 80%.',
+      'El apoyo es recuperable y se reembolsa según el contrato de asistencia educativa.',
+      'En Medicina y Cirugía o Cirugía Dental, el apoyo recuperable es del 50% de las mensualidades.'
+    ]
+  },
+
+  corporativa: {
+    documentos: [
+      'Constancia laboral para acreditar el beneficio, cuando corresponda.'
+    ],
+    condiciones: [
+      'Ser colaborador activo, hijo de colaborador o miembro de una organización con convenio vigente con UNICAH, según la modalidad.',
+      'Cumplir los requisitos de admisión y las condiciones del convenio.',
+      'En grupos cerrados, mantener el mínimo de participantes requerido.',
+      'No aplica a carreras del área de salud ni a especialidades odontológicas.'
+    ]
+  }
+}
+
+function obtenerInformacionBeca(tipoBeca) {
+  if (tipoBeca.startsWith('Excelencia académica')) {
+    return informacionBecas.excelencia
+  }
+
+  if (
+    tipoBeca.startsWith('Beca 25% – Graduados') ||
+    tipoBeca.startsWith('Beca 25% – Hijos de graduados')
+  ) {
+    return informacionBecas.graduados
+  }
+
+  if (tipoBeca.startsWith('Núcleo familiar')) {
+    return informacionBecas.familiar
+  }
+
+  if (tipoBeca.startsWith('San Carlo Acutis')) {
+    return informacionBecas.acutis
+  }
+
+  if (tipoBeca.startsWith('Beca deportiva')) {
+    return informacionBecas.deportiva
+  }
+
+  if (tipoBeca.startsWith('Beca Solidaridad')) {
+    return informacionBecas.solidaridad
+  }
+
+  if (
+    tipoBeca.startsWith('Beca corporativa') ||
+    tipoBeca.startsWith('Beneficio laboral')
+  ) {
+    return informacionBecas.corporativa
+  }
+
+  return null
+}
+
 function formatearFecha(fecha) {
   if (!fecha) return ''
   const partes = fecha.split('-')
@@ -159,23 +282,84 @@ function formatearFecha(fecha) {
 
 function SolicitudBeca() {
   const [datos, setDatos] = useState({ ...datosIniciales })
-  const [generando, setGenerando] = useState(false)
-  const [error, setError] = useState('')
+const [generando, setGenerando] = useState(false)
+const [error, setError] = useState('')
+const [documentoListo, setDocumentoListo] = useState(false)
+const avisoRef = useRef(null)
+ 
+const actualizarCampo = (campo, valor) => {
+  let valorLimpio = valor
 
-  const actualizarCampo = (campo, valor) => {
-    setDatos(anteriores => ({
-      ...anteriores,
-      [campo]: valor
-    }))
-    setError('')
+  const camposSoloLetras = [
+    'nombreCompleto',
+    'nombreRepresentante'
+  ]
+
+  const camposSoloNumeros = [
+    'dni',
+    'telefono',
+    'numeroCuenta',
+    'anioInicio',
+    'dniRepresentante'
+  ]
+
+  if (camposSoloLetras.includes(campo)) {
+    valorLimpio = valor.replace(/[^\p{L}\s'’-]/gu, '')
   }
 
-  const limpiarFormulario = () => {
-    setDatos({ ...datosIniciales })
-    setError('')
+  if (camposSoloNumeros.includes(campo)) {
+    valorLimpio = valor.replace(/\D/g, '')
   }
+
+  if (campo === 'indice') {
+    valorLimpio = valor.replace(/[^\d.,]/g, '')
+  }
+
+  setDatos(anteriores => ({
+    ...anteriores,
+    [campo]: valorLimpio
+  }))
+
+  setError('')
+  setDocumentoListo(false)
+}
+
+
+ const limpiarFormulario = () => {
+  setDatos({ ...datosIniciales })
+  setError('')
+  setDocumentoListo(false)
+}
 
   const mostrarCampo = campo => {
+    const camposSoloNumeros = [
+  'dni',
+  'telefono',
+  'numeroCuenta',
+  'anioInicio',
+  'dniRepresentante'
+]
+
+const camposSoloLetras = [
+  'nombreCompleto',
+  'nombreRepresentante'
+]
+
+const normalizarValor = (clave, valor) => {
+  if (camposSoloNumeros.includes(clave)) {
+    return valor.replace(/\D/g, '')
+  }
+
+  if (camposSoloLetras.includes(clave)) {
+    return valor.replace(/[^\p{L}\s'’-]/gu, '')
+  }
+
+  if (clave === 'indice') {
+    return valor.replace(/[^\d.,]/g, '')
+  }
+
+  return valor
+}
     const id = `solicitud-${campo.clave}`
 
     return (
@@ -190,8 +374,11 @@ function SolicitudBeca() {
             value={datos[campo.clave]}
             required={Boolean(campo.requerido)}
             onChange={evento =>
-              actualizarCampo(campo.clave, evento.target.value)
-            }
+  actualizarCampo(
+    campo.clave,
+    normalizarValor(campo.clave, evento.target.value)
+  )
+}
           >
             <option value="">Selecciona una opción</option>
 
@@ -221,16 +408,77 @@ function SolicitudBeca() {
   const generarDocumento = async () => {
     if (generando) return
 
-    if (
-      !datos.nombreCompleto.trim() ||
-      !datos.carrera.trim() ||
-      !datos.tipoBeca
-    ) {
-      setError(
-        'Completa al menos el nombre, la carrera y el tipo de beca.'
-      )
-      return
-    }
+    
+const camposRequeridos = {
+  nombreCompleto: 'Nombre completo',
+  dni: 'DNI',
+  fechaNacimiento: 'Fecha de nacimiento',
+  telefono: 'Teléfono',
+  correo: 'Correo electrónico',
+  direccion: 'Dirección',
+  fechaSolicitud: 'Fecha de solicitud',
+  menorEdad: '¿Es menor de edad?',
+  campus: 'Campus',
+  carrera: 'Carrera',
+  nivel: 'Nivel académico',
+  modalidad: 'Modalidad',
+  condicion: 'Condición de ingreso',
+  periodoInicio: 'Período de inicio',
+  centroProcedencia: 'Centro educativo de procedencia',
+  anioInicio: 'Año de inicio',
+  tipoBeca: 'Tipo de beca',
+  motivo: 'Motivo de solicitud'
+}
+
+if (datos.condicion === 'Reingreso') {
+  camposRequeridos.numeroCuenta = 'Número de cuenta'
+}
+
+if (datos.menorEdad === 'Sí') {
+  camposRequeridos.nombreRepresentante = 'Nombre del representante'
+  camposRequeridos.dniRepresentante = 'DNI del representante'
+}
+
+const faltantes = Object.entries(camposRequeridos)
+  .filter(([clave]) => !String(datos[clave] ?? '').trim())
+  .map(([, etiqueta]) => etiqueta)
+
+if (faltantes.length > 0) {
+  setError(
+    'Completa los siguientes campos: ' +
+    faltantes.join(', ') + '.'
+  )
+  return
+}
+
+if (!/^\d{13}$/.test(datos.dni)) {
+  setError('El DNI debe contener 13 dígitos, sin guiones.')
+  return
+}
+
+if (!/^\d{8,15}$/.test(datos.telefono)) {
+  setError('Escribe un teléfono válido de 8 a 15 dígitos.')
+  return
+}
+
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(datos.correo.trim())) {
+  setError('Introduce un correo electrónico válido.')
+  return
+}
+
+if (!/^\d{4}$/.test(datos.anioInicio)) {
+  setError('El año de inicio debe tener 4 dígitos.')
+  return
+}
+
+if (
+  datos.menorEdad === 'Sí' &&
+  !/^\d{13}$/.test(datos.dniRepresentante)
+) {
+  setError('El DNI del representante debe tener 13 dígitos.')
+  return
+}
+
 
     setGenerando(true)
     setError('')
@@ -303,8 +551,17 @@ function SolicitudBeca() {
 
       document.body.appendChild(enlace)
       enlace.click()
-      enlace.remove()
+enlace.remove()
 
+setDocumentoListo(true)
+
+requestAnimationFrame(() => {
+  avisoRef.current?.scrollIntoView({
+    behavior: 'smooth',
+    block: 'nearest'
+  })
+})
+setDocumentoListo(true)
       setTimeout(() => {
         URL.revokeObjectURL(enlaceTemporal)
       }, 1000)
@@ -397,11 +654,61 @@ function SolicitudBeca() {
         >
           <legend>5. Documentos de respaldo</legend>
 
-          <p>
-            Los requisitos dependen de la beca seleccionada.
-            Consulta con Bienestar Universitario cuáles debes
-            adjuntar. No cargues documentos personales en LUMEN.
-          </p>
+          
+{!datos.tipoBeca ? (
+  <p>
+    Selecciona un tipo de beca en la sección 3
+    para consultar sus requisitos.
+  </p>
+) : (() => {
+  const informacion = obtenerInformacionBeca(datos.tipoBeca)
+
+  if (!informacion) {
+    return (
+      <p>
+        Los requisitos específicos de esta beca
+        deben consultarse con Bienestar Universitario.
+      </p>
+    )
+  }
+
+  return (
+    <div>
+      <h4>Documentos para preparar</h4>
+
+      {informacion.documentos.length > 0 ? (
+        <ul>
+          {informacion.documentos.map((documento, indice) => (
+            <li key={indice}>{documento}</li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          La información proporcionada no especifica
+          documentos de respaldo adicionales.
+          Confirma los requisitos con Bienestar.
+        </p>
+      )}
+
+      <h4>Condiciones importantes</h4>
+
+      <ul>
+        {informacion.condiciones.map((condicion, indice) => (
+          <li key={indice}>{condicion}</li>
+        ))}
+      </ul>
+
+      <p>
+        <strong>Importante:</strong> esta información
+        sirve para preparar tu expediente. Bienestar
+        Universitario debe confirmar los requisitos
+        definitivos y el procedimiento de entrega.
+        No cargues documentos personales en LUMEN.
+      </p>
+    </div>
+  )
+})()}
+
         </fieldset>
 
         {datos.menorEdad === 'Sí' && (
@@ -475,6 +782,47 @@ function SolicitudBeca() {
         >
           Limpiar mis datos
         </button>
+
+{documentoListo && (
+  <div
+    ref={avisoRef}
+    role="status"
+    aria-live="polite"
+    style={{
+      marginTop: '20px',
+      padding: '18px',
+      background: '#eef5ff',
+      border: '1px solid #b7ccef',
+      borderLeft: '4px solid #174ba0',
+      borderRadius: '12px',
+      color: '#173b79',
+      lineHeight: 1.6
+    }}
+  >
+    <h4 style={{ margin: '0 0 10px' }}>
+      ✅ Tu formulario está preparado
+    </h4>
+
+    <p>
+      LUMEN generó tu documento Word e inició
+      su descarga. Comprueba que se haya guardado.
+    </p>
+
+    <p>
+      <strong>Importante:</strong> este documento NO
+      ha sido enviado a Bienestar Universitario.
+      La Lic. Julissa todavía no ha recibido
+      tu solicitud mediante LUMEN.
+    </p>
+
+    <p style={{ marginBottom: 0 }}>
+      Revisa, firma y entrega tu formulario junto
+      con los documentos de respaldo requeridos,
+      siguiendo el procedimiento de Bienestar.
+    </p>
+  </div>
+)}
+
       </form>
     </section>
   )
