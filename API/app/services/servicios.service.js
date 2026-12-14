@@ -5,9 +5,9 @@ const servicios = [
     nombre: 'Catequesis sacramental',
     area: 'Pastoral',
     descripcion: 'Preparación y formación para los sacramentos.',
-    horario: 'Por confirmar',
+    horario: 'Jueves a las 2:00 p. m. y viernes a las 3:00 p. m.',
     requisitos: 'Por confirmar',
-    ubicacion: 'Por confirmar',
+    ubicacion: '',
     inscripcion: null
   },
   {

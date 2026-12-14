@@ -138,11 +138,6 @@ function Pastoral({ onVerCalendario }) {
 
       {/* LISTA DE SERVICIOS */}
 
-      <div className="pastoral-seccion-titulo">
-        <h3>Servicios de Pastoral</h3>
-        <span>Información por confirmar</span>
-      </div>
-
       {cargando && (
         <p className="pastoral-mensaje">Cargando servicios...</p>
       )}
