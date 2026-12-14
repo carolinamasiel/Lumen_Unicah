@@ -10,9 +10,16 @@ const chatRoutes = require('./routes/chat.routes')
 const bienestarRoutes = require('./routes/bienestar.routes')
 const becasRoutes = require('./routes/becas.routes')
 
+
+const origenesPermitidos = [
+  'http://localhost:5173',
+  process.env.FRONTEND_URL
+].filter(Boolean)
+
 app.use(cors({
-  origin: 'http://localhost:5173'
+  origin: origenesPermitidos
 }))
+
 
 app.use(express.json())
 
