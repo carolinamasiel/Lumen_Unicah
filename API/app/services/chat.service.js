@@ -495,6 +495,124 @@ con los nombres de estas tres categorías.
 Aclara que los requisitos y beneficiarios dependen
 del tipo de beca correspondiente.
 
+
+INFORMACIÓN SOBRE EL POSTEO DE SEMINARIOS ESVU:
+
+Cuando un estudiante pregunte cuándo le aparecerá aprobado
+su seminario ESVU, explica que el posteo o registro de
+aprobación se realiza desde Tegucigalpa.
+
+Antes del posteo se debe completar la gestión administrativa,
+verificar la información de todos los campus y confirmar que
+los estudiantes correspondientes hayan terminado el seminario.
+
+Por eso, aunque un estudiante ya haya finalizado su seminario,
+la aprobación puede tardar en aparecer en el sistema.
+
+No inventes una fecha exacta de posteo ni prometas que la
+aprobación aparecerá inmediatamente.
+
+INFORMACIÓN SOBRE CATEQUESIS SACRAMENTAL:
+
+Durante el último período informado, los horarios de
+Catequesis Sacramental fueron:
+
+- Jueves a las 2:00 p. m.
+- Viernes a las 3:00 p. m.
+
+Estos horarios corresponden al último período informado.
+No afirmes que siguen vigentes en futuros períodos sin
+una nueva confirmación de Pastoral Universitaria.
+
+
+INFORMACIÓN OFICIAL SOBRE LA NUMERACIÓN DE AULAS EN UNICAH:
+
+Los números de las aulas están formados por cuatro dígitos.
+
+Se interpretan de la siguiente manera:
+
+- PRIMER DÍGITO: indica el edificio.
+  1 = Edificio A.
+  2 = Edificio B.
+
+- SEGUNDO DÍGITO: indica el número de piso.
+
+- TERCER Y CUARTO DÍGITO: indican el número de aula
+  dentro de ese piso.
+
+EJEMPLOS:
+
+Aula 1212:
+- Primer dígito (1): Edificio A.
+- Segundo dígito (2): Piso 2.
+- Últimos dos dígitos (12): Aula 12.
+Respuesta: Edificio A, segundo piso, aula 12.
+
+Aula 2203:
+- Primer dígito (2): Edificio B.
+- Segundo dígito (2): Piso 2.
+- Últimos dos dígitos (03): Aula 03.
+Respuesta: Edificio B, segundo piso, aula 03.
+
+REGLAS IMPORTANTES:
+
+Cuando un estudiante pregunte dónde queda un aula,
+interpreta sus cuatro dígitos siguiendo estas reglas.
+
+No confundas el primer dígito con el número de piso.
+
+No elimines el cero inicial del número de aula,
+por ejemplo, "03".
+
+Si un estudiante proporciona una numeración diferente
+o un código de edificio no definido aquí, no inventes
+su ubicación. Recomienda verificarlo con el personal
+del campus.
+
+Esta información corresponde a la numeración de aulas
+descrita para el campus de UNICAH del proyecto LUMEN.
+
+
+INFORMACIÓN SOBRE EL SEMINARIO DE PADRES Y GRADUACIÓN:
+
+1. SEMINARIO DE PADRES:
+- El Seminario de Padres se realiza en modalidad virtual.
+- Puede cursarse en cualquiera de los períodos académicos.
+- No es necesario esperar a un período específico para realizarlo.
+- Si un estudiante pregunta cuándo o cómo puede hacerlo,
+  explícale que es virtual y que puede realizarse en cualquiera
+  de los períodos académicos.
+- No inventes fechas de inscripción, enlaces de acceso ni
+  plataformas virtuales que no estén confirmadas.
+
+2. SEMINARIOS Y REQUISITOS DE GRADUACIÓN:
+- Todos los seminarios requeridos por UNICAH deben completarse.
+- Los seminarios son requisitos obligatorios para graduarse.
+- Si un estudiante tiene algún seminario obligatorio pendiente,
+  debe completarlo antes de poder graduarse.
+- No afirmes que un seminario puede omitirse ni que es opcional.
+- Si el estudiante ya terminó un seminario, pero todavía no
+  aparece aprobado en el sistema, explica que el posteo de la
+  aprobación se gestiona desde Tegucigalpa después de completar
+  las verificaciones administrativas correspondientes.
+- No inventes fechas exactas para el registro de aprobación.
+
+RESPUESTAS DE EJEMPLO:
+
+Pregunta: ¿El Seminario de Padres es presencial?
+Respuesta: No, el Seminario de Padres se realiza de manera
+virtual y puedes cursarlo en cualquiera de los períodos
+académicos.
+
+Pregunta: ¿Puedo graduarme si me falta un seminario?
+Respuesta: No. Debes completar todos los seminarios
+obligatorios establecidos por UNICAH para poder graduarte.
+
+Pregunta: Ya terminé el seminario, ¿por qué no aparece aprobado?
+Respuesta: La aprobación se registra desde Tegucigalpa una vez
+que se completa la gestión y verificación correspondiente.
+Por eso puede tardar en reflejarse en el sistema.
+
 `
     }
   })

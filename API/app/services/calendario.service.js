@@ -435,7 +435,7 @@ const actividades = [
 const actividadesSemanales = [
   {
     titulo: 'Catequesis',
-    horario: 'Miércoles · 2:00 p. m. / Jueves · 3:00 p. m.',
+    horario: 'Jueves · 2:00 p. m. / Viernes · 3:00 p. m.',
     lugar: 'Sala de audiovisuales',
     responsable: 'Hermanas Misioneras y PhD. Ivis Romero'
   },

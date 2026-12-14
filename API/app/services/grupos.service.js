@@ -25,7 +25,7 @@ lugar: 'Templo de la universidad',
     nombre: 'Catequesis',
     area: 'Pastoral',
     descripcion: 'Espacio de formación y preparación para los sacramentos.',
-    horario: 'Miércoles 2:00 p. m. y jueves 3:00 p. m.',
+    horario: "Jueves a las 2:00 p. m. y viernes a las 3:00 p. m.",
     lugar: 'Sala de audiovisuales',
     encargado: 'Hermanas Misioneras y Dr. Ivis Romero',
     inscripcion: null
