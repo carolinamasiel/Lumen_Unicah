@@ -7,8 +7,10 @@ import {
   HeartHandshake,
   Church,
   ContactRound,
-  Send,
-  Plus
+    Send,
+  Plus,
+  Menu,
+  X
 } from 'lucide-react'
 
 import './App.css'
@@ -38,6 +40,7 @@ const mensajeInicial = {
 function App() {
 
   const [mostrarSolicitudBeca, setMostrarSolicitudBeca] = useState(false)
+  const [menuMovilAbierto, setMenuMovilAbierto] = useState(false)
   const [seccion, setSeccion] = useState('Asistente')
   const [pregunta, setPregunta] = useState('')
   const [pensando, setPensando] = useState(false)
@@ -247,18 +250,42 @@ const esSolicitudBeca =
           Bienestar y Pastoral Universitaria
         </p>
 
-        <nav className="menu">
-          {menu.map(({ nombre, icono: Icono }) => (
-            <button
-              key={nombre}
-              className={seccion === nombre ? 'activo' : ''}
-              onClick={() => setSeccion(nombre)}
-            >
-              <Icono size={20} />
-              {nombre}
-            </button>
-          ))}
-        </nav>
+        
+<div className="menu-movil-barra">
+  <span>Menú de navegación</span>
+
+  <button
+    type="button"
+    className="menu-movil-boton"
+    onClick={() => setMenuMovilAbierto(abierto => !abierto)}
+    aria-label={menuMovilAbierto ? 'Cerrar menú' : 'Abrir menú'}
+    aria-expanded={menuMovilAbierto}
+    aria-controls="menu-lumen"
+  >
+    {menuMovilAbierto ? <X size={23} /> : <Menu size={23} />}
+  </button>
+</div>
+
+<nav
+  id="menu-lumen"
+  className={`menu ${menuMovilAbierto ? 'menu-abierto' : ''}`}
+>
+  {menu.map(({ nombre, icono: Icono }) => (
+    <button
+      key={nombre}
+      type="button"
+      className={seccion === nombre ? 'activo' : ''}
+      onClick={() => {
+        setSeccion(nombre)
+        setMenuMovilAbierto(false)
+      }}
+    >
+      <Icono size={20} />
+      {nombre}
+    </button>
+  ))}
+</nav>
+
 
         <div className="sidebar-footer">
           <span>✦</span>
