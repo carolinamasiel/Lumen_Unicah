@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:3001'
+const API_URL = ''
 
 export async function obtenerServicios(signal) {
   const respuesta = await fetch(`${API_URL}/api/servicios`, {

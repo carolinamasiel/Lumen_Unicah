@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:3001'
+const API_URL = ''
 
 async function consultarAPI(ruta, signal) {
   const respuesta = await fetch(`${API_URL}${ruta}`, {
