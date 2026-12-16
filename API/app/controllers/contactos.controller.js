@@ -1,14 +1,30 @@
-
 const { obtenerContactos } = require('../services/contactos.service')
 
-function listarContactos(req, res) {
-  const contactos = obtenerContactos()
+async function listarContactos(req, res) {
 
-  res.json({
-    estado: 'ok',
-    contactos,
-    mensaje: 'Directorio de contactos preparado'
-  })
+  try {
+
+    const contactos = await obtenerContactos()
+
+    res.json({
+      estado: 'ok',
+      contactos,
+      mensaje: 'Directorio de contactos preparado'
+    })
+
+  } catch (error) {
+
+    console.error(
+      'Error al consultar contactos:',
+      error.message
+    )
+
+    res.status(500).json({
+      estado: 'error',
+      mensaje: 'No fue posible consultar el directorio de contactos.'
+    })
+
+  }
 }
 
 module.exports = { listarContactos }

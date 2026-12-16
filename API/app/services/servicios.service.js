@@ -1,39 +1,134 @@
+const pool = require('../config/database')
 
-const servicios = [
-  {
-    id: 1,
-    nombre: 'Catequesis sacramental',
-    area: 'Pastoral',
-    descripcion: 'Preparación y formación para los sacramentos.',
-    horario: 'Jueves a las 2:00 p. m. y viernes a las 3:00 p. m.',
-    requisitos: 'Por confirmar',
-    ubicacion: '',
-    inscripcion: null
-  },
-  {
-    id: 2,
-    nombre: 'Consejería espiritual',
-    area: 'Pastoral',
-    descripcion: 'Acompañamiento espiritual personalizado para estudiantes.',
-    horario: 'Según disponibilidad del estudiante y del área.',
-    requisitos: 'Acercarse a Pastoral para coordinar la atención.',
-    ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
-    inscripcion: null
-  },
-  {
-    id: 3,
-    nombre: 'Formación humana',
-    area: 'Pastoral',
-    descripcion: 'Espacios de formación y crecimiento humano.',
-    horario: 'Una vez al mes; fechas por confirmar.',
-    requisitos: 'Por confirmar',
-    ubicacion: 'Por confirmar',
-    inscripcion: null
-  }
-]
+// Consulta pública de servicios activos
 
-function obtenerServicios() {
-  return servicios
+async function obtenerServicios() {
+
+  const resultado = await pool.query(`
+    SELECT
+      id,
+      nombre,
+      area,
+      descripcion,
+      horario,
+      requisitos,
+      ubicacion,
+      inscripcion
+    FROM pastoral_servicios
+    WHERE activo = TRUE
+    ORDER BY id ASC
+  `)
+
+  return resultado.rows
+
 }
 
-module.exports = { obtenerServicios }
+// Consulta administrativa
+
+async function obtenerServiciosAdmin() {
+
+  const resultado = await pool.query(`
+    SELECT *
+    FROM pastoral_servicios
+    ORDER BY activo DESC, id ASC
+  `)
+
+  return resultado.rows
+
+}
+
+// Consultar servicio por identificador
+
+async function obtenerServicioPorId(id) {
+
+  const resultado = await pool.query(
+    `SELECT *
+     FROM pastoral_servicios
+     WHERE id = $1`,
+    [id]
+  )
+
+  return resultado.rows[0] || null
+}
+
+// Crear un servicio pastoral
+
+async function crearServicio(datos) {
+
+  const resultado = await pool.query(
+    `INSERT INTO pastoral_servicios (
+      nombre,
+      area,
+      descripcion,
+      horario,
+      requisitos,
+      ubicacion,
+      inscripcion,
+      activo
+    )
+    VALUES ($1, 'Pastoral', $2, $3, $4, $5, $6, TRUE)
+    RETURNING *`,
+    [
+      datos.nombre,
+      datos.descripcion,
+      datos.horario,
+      datos.requisitos,
+      datos.ubicacion,
+      datos.inscripcion
+    ]
+  )
+
+  return resultado.rows[0]
+}
+
+// Actualizar servicio
+
+async function actualizarServicio(id, datos) {
+
+  const resultado = await pool.query(
+    `UPDATE pastoral_servicios
+     SET nombre = $1,
+         descripcion = $2,
+         horario = $3,
+         requisitos = $4,
+         ubicacion = $5,
+         inscripcion = $6
+     WHERE id = $7
+     RETURNING *`,
+    [
+      datos.nombre,
+      datos.descripcion,
+      datos.horario,
+      datos.requisitos,
+      datos.ubicacion,
+      datos.inscripcion,
+      id
+    ]
+  )
+
+  return resultado.rows[0] || null
+}
+
+// Activar o desactivar servicio
+
+async function cambiarEstadoServicio(id, activo) {
+
+  const resultado = await pool.query(
+    `UPDATE pastoral_servicios
+     SET activo = $1
+     WHERE id = $2
+     RETURNING *`,
+    [activo, id]
+  )
+
+  return resultado.rows[0] || null
+}
+
+module.exports = {
+  obtenerServicios,
+  obtenerServiciosAdmin,
+  obtenerServicioPorId,
+  crearServicio,
+  actualizarServicio,
+  cambiarEstadoServicio
+}

@@ -1,16 +1,32 @@
-
 const {
   obtenerServicios
 } = require('../services/servicios.service')
 
-function listarServicios(req, res) {
-  const servicios = obtenerServicios()
+async function listarServicios(req, res) {
 
-  res.json({
-    estado: 'ok',
-    total: servicios.length,
-    servicios
-  })
+  try {
+
+    const servicios = await obtenerServicios()
+
+    res.json({
+      estado: 'ok',
+      total: servicios.length,
+      servicios
+    })
+
+  } catch (error) {
+
+    console.error(
+      'Error al consultar servicios:',
+      error.message
+    )
+
+    res.status(500).json({
+      estado: 'error',
+      mensaje: 'No fue posible consultar los servicios.'
+    })
+
+  }
 }
 
 module.exports = { listarServicios }

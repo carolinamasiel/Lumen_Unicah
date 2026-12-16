@@ -1,4 +1,4 @@
-
+﻿
 import { useEffect, useState } from 'react'
 import {
   HeartHandshake,
@@ -21,6 +21,8 @@ import {
 
 import SolicitudBeca from './SolicitudBeca'
 import './Bienestar.css'
+import DescargaDocumento from '../../components/DescargaDocumento'
+
 
 function Bienestar() {
   const [bienestar, setBienestar] = useState(null)
@@ -450,18 +452,11 @@ function Bienestar() {
 
                   {/* DESCARGA OFICIAL */}
 
-                  <a
-                    href="/formularios/solicitud-beca-unicah.docx"
-                    download="solicitud-beca-unicah.docx"
-                    className="bienestar-boton-becas"
-                  >
-                    <Download
-                      size={17}
-                      aria-hidden="true"
-                    />
+                  <DescargaDocumento className="bienestar-boton-becas">
+  <Download size={17} aria-hidden="true" />
 
-                    Descargar formulario vacío
-                  </a>
+  Descargar formulario vacío
+</DescargaDocumento>
 
                   {/* FORMULARIO CON LUMEN */}
 

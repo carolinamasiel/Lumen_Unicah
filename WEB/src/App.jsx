@@ -1,4 +1,4 @@
-
+﻿import Admin from './pages/Admin/Admin'
 import { useState, useEffect, useRef } from 'react'
 import {
   MessageCircle,
@@ -22,6 +22,8 @@ import Contactos from './pages/Contactos/Contactos'
 import Bienestar from './pages/Bienestar/Bienestar'
 import Calendario from './pages/Calendario/Calendario'
 import SolicitudBeca from './pages/Bienestar/SolicitudBeca'
+
+import DescargaDocumento from './components/DescargaDocumento'
 
 const menu = [
   { nombre: 'Asistente', icono: MessageCircle },
@@ -376,17 +378,18 @@ const esSolicitudBeca =
   <ReactMarkdown
   components={{
     a: ({ href, children }) => {
-      if (
-        href === '/formularios/solicitud-beca-unicah.docx'
-      ) {
+      const coincidencia = href?.match(
+        /^\/api\/documentos\/([a-z0-9-]+)\/descargar$/
+      )
+
+      if (coincidencia) {
         return (
-          <a
-            href={href}
-            download="solicitud-beca-unicah.docx"
+          <DescargaDocumento
+            clave={coincidencia[1]}
             className="enlace-descarga-beca"
           >
             📄 {children}
-          </a>
+          </DescargaDocumento>
         )
       }
 
@@ -395,7 +398,7 @@ const esSolicitudBeca =
   }}
 >
   {mensaje.texto}
-  </ReactMarkdown>
+</ReactMarkdown>
 </div>
     ) : (
     mensaje.texto
@@ -409,18 +412,15 @@ const esSolicitudBeca =
         marginTop: '16px'
       }}
     >
-      <a
-        href="/formularios/solicitud-beca-unicah.docx"
-        download="solicitud-beca-unicah.docx"
-        className="enlace-descarga-beca"
-        style={{
-          display: 'block',
-          textAlign: 'center'
-        }}
-      >
-        📄 Descargar formulario vacío
-      </a>
-
+      <DescargaDocumento
+  className="enlace-descarga-beca"
+  style={{
+    display: 'block',
+    textAlign: 'center'
+  }}
+>
+  📄 Descargar formulario vacío
+</DescargaDocumento>
      <button
   type="button"
   className="bienestar-boton-becas"
@@ -645,4 +645,10 @@ const esSolicitudBeca =
   )
 }
 
-export default App
+export default function Lumen() {
+  const ruta = window.location.pathname.replace(/\/+$/, '')
+
+  return ruta === '/admin'
+    ? <Admin />
+    : <App />
+}

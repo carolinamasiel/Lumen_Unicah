@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import {
   CalendarDays,
@@ -22,16 +21,38 @@ const meses = [
 ]
 
 const datosVacios = {
-  periodo: 'III período 2026',
+  periodo: 'Sin período activo',
   actividades: [],
   actividadesSemanales: [],
   pendientes: []
 }
 
+// Fecha actual del campus, independientemente de la zona del dispositivo.
+function obtenerFechaActual() {
+  const partes = new Intl.DateTimeFormat('es-HN', {
+    timeZone: 'America/Tegucigalpa',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric'
+  }).formatToParts(new Date())
+
+  const valor = tipo => Number(partes.find(parte => parte.type === tipo).value)
+
+  return {
+    anio: valor('year'),
+    mesActual: valor('month') - 1,
+    diaSeleccionado: valor('day')
+  }
+}
+
 function Calendario() {
   const [vista, setVista] = useState('calendario')
-  const [mesActual, setMesActual] = useState(11)
-  const [diaSeleccionado, setDiaSeleccionado] = useState(4)
+  const [fechaVista, setFechaVista] = useState(obtenerFechaActual)
+  const { anio, mesActual, diaSeleccionado } = fechaVista
+
+  const setDiaSeleccionado = dia => {
+    setFechaVista(anterior => ({ ...anterior, diaSeleccionado: dia }))
+  }
 
   const [calendario, setCalendario] = useState(datosVacios)
   const [cargando, setCargando] = useState(true)
@@ -67,7 +88,7 @@ function Calendario() {
 
         if (!controlador.signal.aborted) {
           setCalendario({
-            periodo: resultado.periodo || 'III período 2026',
+            periodo: resultado.periodo || 'Sin período activo',
             actividades: resultado.actividades,
             actividadesSemanales: resultado.actividadesSemanales,
             pendientes: resultado.pendientes
@@ -93,7 +114,6 @@ function Calendario() {
     return () => controlador.abort()
   }, [])
 
-  const anio = 2026
   const nombreMes = meses[mesActual]
   const mesTitulo =
     nombreMes.charAt(0).toUpperCase() + nombreMes.slice(1)
@@ -131,15 +151,19 @@ function Calendario() {
     )
 
   const cambiarMes = direccion => {
-    const siguiente = mesActual + direccion
+    setFechaVista(anterior => {
+      const siguiente = new Date(
+        anterior.anio,
+        anterior.mesActual + direccion,
+        1
+      )
 
-    // III período académico 2026.
-    if (siguiente < 8 || siguiente > 11) {
-      return
-    }
-
-    setMesActual(siguiente)
-    setDiaSeleccionado(1)
+      return {
+        anio: siguiente.getFullYear(),
+        mesActual: siguiente.getMonth(),
+        diaSeleccionado: 1
+      }
+    })
   }
 
   return (
@@ -221,7 +245,6 @@ function Calendario() {
                     <button
                       type="button"
                       onClick={() => cambiarMes(-1)}
-                      disabled={mesActual === 8}
                       aria-label="Mes anterior"
                     >
                       <ChevronLeft size={20} />
@@ -234,7 +257,6 @@ function Calendario() {
                     <button
                       type="button"
                       onClick={() => cambiarMes(1)}
-                      disabled={mesActual === 11}
                       aria-label="Mes siguiente"
                     >
                       <ChevronRight size={20} />
@@ -392,8 +414,8 @@ function Calendario() {
                 )}
 
                 <p className="calendario-aviso">
-                  Horarios correspondientes al plan del
-                  III período 2026. Confirma su continuidad
+                  Horarios del período: {calendario.periodo}.
+                  Confirma su continuidad
                   con Pastoral Universitaria.
                 </p>
               </div>
@@ -434,7 +456,7 @@ function Calendario() {
       </div>
 
       <p className="calendario-aviso">
-        Programación del III período 2026.
+        Período del calendario: {calendario.periodo}.
         Las actividades registradas no confirman
         necesariamente su realización y pueden
         haber estado sujetas a cambios.

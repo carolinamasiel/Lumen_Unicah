@@ -1,91 +1,135 @@
+const pool = require('../config/database')
 
-const grupos = [
-  {
-    id: 1,
-    nombre: 'Lectores',
-    area: 'Pastoral',
-    descripcion: 'Grupo de servicio dedicado a la proclamación de la Palabra en las celebraciones litúrgicas.',
-    horario: 'Según el horario de la Eucaristía',
-lugar: 'Templo de la universidad',
-    encargado: null,
-    inscripcion: 'https://chat.whatsapp.com/CLl64pVTwHh4jBNAIMrcB0'
-  },
-  {
-    id: 2,
-    nombre: 'Pastoral Juvenil',
-    area: 'Pastoral',
-    descripcion: 'Comunidad de jóvenes universitarios que participan en espacios de fe y convivencia.',
-    horario: 'Viernes a la 1:00 p. m.',
-    lugar: 'Lugar variable',
-    encargado: null,
-    inscripcion: 'https://chat.whatsapp.com/HLR6HPXt80NAd1RCpe1rZI'
-  },
-  {
-    id: 3,
-    nombre: 'Catequesis',
-    area: 'Pastoral',
-    descripcion: 'Espacio de formación y preparación para los sacramentos.',
-    horario: "Jueves a las 2:00 p. m. y viernes a las 3:00 p. m.",
-    lugar: 'Sala de audiovisuales',
-    encargado: 'Hermanas Misioneras y Dr. Ivis Romero',
-    inscripcion: null
-  },
-  {
-    id: 4,
-    nombre: 'Monaguillos',
-    area: 'Pastoral',
-    descripcion: 'Grupo de servicio al altar durante las celebraciones litúrgicas.',
-   horario: 'Según el horario de la Eucaristía',
-lugar: 'Templo de la universidad',
-    encargado: null,
-    inscripcion: 'https://chat.whatsapp.com/FLValwMikOE6nxpjgV2tnV'
-  },
-  
-{
-  id: 5,
-  nombre: 'Beca Completa Excelencia',
-  area: 'Bienestar',
-  descripcion: 'Grupo de comunicación para estudiantes de Beca Completa Excelencia.',
-  horario: null,
-  lugar: null,
-  encargado: null,
-  inscripcion: 'https://chat.whatsapp.com/HfWInr7jykF9zMArgb5fHH'
-},
-{
-  id: 6,
-  nombre: 'Beca Solidaridad Completa / Media Beca Solidaridad',
-  area: 'Bienestar',
-  descripcion: 'Grupo de comunicación para estudiantes de las becas de Solidaridad.',
-  horario: null,
-  lugar: null,
-  encargado: null,
-  inscripcion: 'https://chat.whatsapp.com/FBDDvByJPavCUJ0ajHXYHc'
-},
-{
-  id: 7,
-  nombre: 'Beca Diócesis u Obispado',
-  area: 'Bienestar',
-  descripcion: 'Grupo de comunicación para estudiantes vinculados a esta beca.',
-  horario: null,
-  lugar: null,
-  encargado: null,
-  inscripcion: 'https://chat.whatsapp.com/CH7QGI16BVdGkqmhbDUn8G'
-},
-{
-  id: 8,
-  nombre: 'Federación Estudiantil UNICAH SAP',
-  area: 'Bienestar',
-  descripcion: 'Espacio de comunicación y participación de la Federación Estudiantil del campus.',
-  horario: null,
-  lugar: null,
-  encargado: null,
-  inscripcion: 'https://chat.whatsapp.com/HjMjNv4PqotA8inx6wrVco'
+// Consulta pública: solamente grupos activos
+
+async function obtenerGrupos() {
+
+  const resultado = await pool.query(`
+    SELECT
+      id,
+      nombre,
+      area,
+      descripcion,
+      horario,
+      lugar,
+      encargado,
+      inscripcion
+    FROM grupos
+    WHERE activo = TRUE
+    ORDER BY id ASC
+  `)
+
+  return resultado.rows
 }
 
-]
+// Consulta administrativa: todos los grupos
 
-function obtenerGrupos() {
-  return grupos
+async function listarGruposAdmin() {
+
+  const resultado = await pool.query(`
+    SELECT *
+    FROM grupos
+    ORDER BY activo DESC, id ASC
+  `)
+
+  return resultado.rows
 }
 
-module.exports = { obtenerGrupos }
+// Consultar un grupo por identificador
+
+async function obtenerGrupoPorId(id) {
+
+  const resultado = await pool.query(
+    `SELECT *
+     FROM grupos
+     WHERE id = $1`,
+    [id]
+  )
+
+  return resultado.rows[0] || null
+}
+
+// Crear grupo
+
+async function crearGrupo(datos) {
+
+  const resultado = await pool.query(
+    `INSERT INTO grupos (
+      nombre,
+      area,
+      descripcion,
+      horario,
+      lugar,
+      encargado,
+      inscripcion,
+      activo
+    )
+    VALUES ($1, $2, $3, $4, $5, $6, $7, TRUE)
+    RETURNING *`,
+    [
+      datos.nombre,
+      datos.area,
+      datos.descripcion,
+      datos.horario,
+      datos.lugar,
+      datos.encargado,
+      datos.inscripcion
+    ]
+  )
+
+  return resultado.rows[0]
+}
+
+// Actualizar grupo
+
+async function actualizarGrupo(id, datos) {
+
+  const resultado = await pool.query(
+    `UPDATE grupos
+     SET nombre = $1,
+         area = $2,
+         descripcion = $3,
+         horario = $4,
+         lugar = $5,
+         encargado = $6,
+         inscripcion = $7
+     WHERE id = $8
+     RETURNING *`,
+    [
+      datos.nombre,
+      datos.area,
+      datos.descripcion,
+      datos.horario,
+      datos.lugar,
+      datos.encargado,
+      datos.inscripcion,
+      id
+    ]
+  )
+
+  return resultado.rows[0] || null
+}
+
+// Activar o desactivar grupo
+
+async function cambiarEstadoGrupo(id, activo) {
+
+  const resultado = await pool.query(
+    `UPDATE grupos
+     SET activo = $1
+     WHERE id = $2
+     RETURNING *`,
+    [activo, id]
+  )
+
+  return resultado.rows[0] || null
+}
+
+module.exports = {
+  obtenerGrupos,
+  listarGruposAdmin,
+  obtenerGrupoPorId,
+  crearGrupo,
+  actualizarGrupo,
+  cambiarEstadoGrupo
+}

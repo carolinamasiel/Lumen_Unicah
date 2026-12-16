@@ -1,5 +1,5 @@
 
-const { obtenerServicios } = require('./servicios.service')
+const { obtenerPastoral } = require('./pastoral.service')
 const { obtenerGrupos } = require('./grupos.service')
 
 function normalizar(texto) {
@@ -9,7 +9,7 @@ function normalizar(texto) {
     .replace(/[\u0300-\u036f]/g, '')
 }
 
-function responderConRespaldo(mensaje, historial = []) {
+async function responderConRespaldo(mensaje, historial = []) {
   const pregunta = normalizar(mensaje)
 
   const mensajesAnteriores = Array.isArray(historial)
@@ -26,16 +26,23 @@ function responderConRespaldo(mensaje, historial = []) {
 
   const contexto = normalizar(mensajesAnteriores)
 
-  const servicios = obtenerServicios()
-  const grupos = obtenerGrupos()
+const pastoral = await obtenerPastoral()
+const servicios = pastoral.servicios
 
-  // 1. PREGUNTAS SOBRE HORARIOS
-  if (
-    pregunta.includes('horario') ||
-    pregunta.includes('a que hora')
-  ) {
-    return 'Los horarios de atención deben confirmarse con el área correspondiente. Para consejería espiritual puedes consultar en la Oficina de Bienestar y Pastoral, Edificio B.'
-  }
+const ubicacionPastoral =
+  pastoral.contacto.ubicacion || 'la oficina de Pastoral'
+
+const horarioPastoral =
+  pastoral.contacto.horario || 'Horario por confirmar'
+ const grupos = await obtenerGrupos()
+
+ // 1. PREGUNTAS SOBRE HORARIOS
+if (
+  pregunta.includes('horario') ||
+  pregunta.includes('a que hora')
+) {
+  return `Los horarios dependen del área. El horario de atención de Pastoral es: ${horarioPastoral}.`
+}
 
   // 2. PREGUNTAS SOBRE ACTIVIDADES
   if (

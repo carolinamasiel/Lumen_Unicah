@@ -1,0 +1,70 @@
+﻿.lumen-periodos {
+  --lp-azul: #092A80;
+  --lp-dorado: #FFCE53;
+  --lp-borde: #E3E8EF;
+  --lp-muted: #64748B;
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  color: #193F75;
+}
+.lumen-periodos .lp-resumen { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 16px; }
+.lumen-periodos .lp-metrica { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 20px; border: 1px solid var(--lp-borde); border-radius: 14px; background: #FFFFFF; }
+.lumen-periodos .lp-metrica small { display: block; color: var(--lp-muted); font-size: 13px; margin-bottom: 5px; }
+.lumen-periodos .lp-metrica strong { display: block; color: var(--lp-azul); font-size: clamp(19px, 2vw, 26px); line-height: 1.2; overflow-wrap: anywhere; }
+.lumen-periodos .lp-icono { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border-radius: 12px; background: #EDF2FF; color: #174BA0; }
+.lumen-periodos .lp-dorado { background: #fff4d9; color: #876000; }
+.lumen-periodos .lp-nota { display: flex; align-items: flex-start; gap: 10px; color: var(--lp-muted); font-size: 13px; padding: 0 3px; }
+.lumen-periodos .lp-nota svg { color: #174BA0; }
+.lumen-periodos .lp-panel { background: #FFFFFF; border: 1px solid var(--lp-borde); border-radius: 16px; padding: 22px; min-width: 0; }
+.lumen-periodos .lp-cabecera { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.lumen-periodos .lp-cabecera h2 { margin: 0; font-size: 20px; color: var(--lp-azul); }
+.lumen-periodos .lp-cabecera h3 { margin: 0; font-size: 17px; color: var(--lp-azul); }
+.lumen-periodos .lp-cabecera p { margin: 5px 0 0; font-size: 13px; color: var(--lp-muted); }
+.lumen-periodos .lp-primario, .lumen-periodos .lp-secundario, .lumen-periodos .lp-iconbtn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; font: inherit; font-weight: 600; border-radius: 9px; cursor: pointer; white-space: normal; }
+.lumen-periodos .lp-primario { background: var(--lp-azul); color: #FFFFFF; border: 1px solid var(--lp-azul); }
+.lumen-periodos .lp-primario:hover:not(:disabled) { background: #174BA0; }
+.lumen-periodos .lp-secundario, .lumen-periodos .lp-iconbtn { background: #FFFFFF; color: var(--lp-azul); border: 1px solid #E3E8EF; }
+.lumen-periodos .lp-secundario:hover:not(:disabled), .lumen-periodos .lp-iconbtn:hover:not(:disabled) { background: #EDF2FF; }
+.lumen-periodos .lp-iconbtn { width: 44px; padding: 8px; }
+.lumen-periodos button:disabled { cursor: not-allowed; opacity: .55; }
+.lumen-periodos .lp-herramientas { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 14px; }
+.lumen-periodos .lp-busqueda { display: flex; flex: 1 1 240px; min-width: 0; align-items: center; gap: 10px; padding: 0 12px; color: var(--lp-muted); border: 1px solid #E3E8EF; border-radius: 9px; background: #EDF2FF; }
+.lumen-periodos .lp-busqueda input { min-width: 0; width: 100%; height: 44px; border: 0; background: transparent; color: #193F75; font: inherit; font-size: 16px; padding: 0; }
+.lumen-periodos .lp-busqueda:focus-within { outline: 2px solid #174BA0; }
+.lumen-periodos .lp-busqueda input:focus { outline: none; }
+.lumen-periodos .lp-lista { display: grid; }
+.lumen-periodos .lp-fila { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,auto); align-items: center; gap: 14px; padding: 17px 0; border-top: 1px solid var(--lp-borde); }
+.lumen-periodos .lp-identidad { min-width: 0; display: flex; gap: 12px; align-items: center; }
+.lumen-periodos .lp-identidad h3 { font-size: 15px; margin: 0 0 4px; color: var(--lp-azul); overflow-wrap: anywhere; }
+.lumen-periodos .lp-identidad p { color: var(--lp-muted); margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+.lumen-periodos .lp-estado { justify-self: start; display: inline-flex; padding: 5px 11px; border-radius: 30px; font-size: 12px; font-weight: 600; background: #EDF2FF; color: #64748B; }
+.lumen-periodos .lp-activo { background: #e6f4eb; color: #20623b; }
+.lumen-periodos .lp-acciones { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
+.lumen-periodos .lp-formulario, .lumen-periodos .lp-confirmacion { display: grid; gap: 12px; margin: 16px 0; padding: 20px; border: 1px solid #E3E8EF; border-radius: 12px; background: #EDF2FF; }
+.lumen-periodos .lp-confirmacion { background: #fffbef; border-color: #eddaa4; }
+.lumen-periodos .lp-confirmacion h3, .lumen-periodos .lp-confirmacion p { margin: 0; overflow-wrap: anywhere; }
+.lumen-periodos .lp-formulario label { display: block; font-weight: 600; font-size: 13px; }
+.lumen-periodos .lp-formulario input { width: 100%; min-width: 0; min-height: 44px; border: 1px solid #E3E8EF; border-radius: 8px; padding: 10px; background: #FFFFFF; color: #193F75; font: inherit; font-size: 16px; }
+.lumen-periodos .lp-formulario input:focus-visible { outline: 2px solid #174BA0; outline-offset: 1px; }
+.lumen-periodos .lp-fechas { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 14px; }
+.lumen-periodos .lp-fechas > div { min-width: 0; }
+.lumen-periodos .lp-fechas label { margin-bottom: 7px; }
+.lumen-periodos .lp-error, .lumen-periodos .lp-mensaje { display: flex; align-items: flex-start; gap: 8px; margin: 0; border-radius: 9px; padding: 12px; overflow-wrap: anywhere; }
+.lumen-periodos .lp-error { border: 1px solid #f0baba; color: #9e2525; background: #fff4f4; }
+.lumen-periodos .lp-mensaje { border: 1px solid #c4e3ce; color: #20623b; background: #eff9f2; }
+.lumen-periodos .lp-vacio, .lumen-periodos .lp-pie { color: var(--lp-muted); font-size: 13px; margin: 15px 0 0; }
+@media (max-width: 1100px) {
+  .lumen-periodos .lp-fila { grid-template-columns: minmax(0,1fr) auto; }
+  .lumen-periodos .lp-fila .lp-acciones { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .lumen-periodos { gap: 14px; }
+  .lumen-periodos .lp-resumen, .lumen-periodos .lp-fechas { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .lumen-periodos .lp-panel, .lumen-periodos .lp-metrica, .lumen-periodos .lp-formulario, .lumen-periodos .lp-confirmacion { padding: 14px; }
+  .lumen-periodos .lp-cabecera > .lp-primario, .lumen-periodos .lp-herramientas > .lp-secundario { width: 100%; }
+  .lumen-periodos .lp-fila { grid-template-columns: minmax(0,1fr); gap: 9px; }
+  .lumen-periodos .lp-acciones { justify-content: stretch; }
+  .lumen-periodos .lp-acciones > button { flex: 1 1 110px; }
+  .lumen-periodos .lp-estado { margin-left: 58px; }
+}

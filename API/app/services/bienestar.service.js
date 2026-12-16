@@ -1,182 +1,222 @@
+const pool = require('../config/database')
 
-/*
-  LUMEN UNICAH
-  Información de Bienestar Universitario
+// Construir la información con su estructura original
 
-  Fuente: entrevista con la Lic. Julissa Rodríguez.
-  La información debe validarse antes de publicarse
-  como documentación institucional oficial.
-*/
+function construirInformacion(info, servicios, administrador) {
 
-const bienestar = {
-  nombre: 'Bienestar Universitario',
+  const contacto = {
+    nombre: info.contacto_nombre,
+    cargo: info.contacto_cargo,
+    correo: info.contacto_correo,
+    horario: info.contacto_horario,
+    ubicacion: info.contacto_ubicacion,
+    telefonoPublicoAutorizado:
+      info.telefono_publico_autorizado
+  }
 
-  descripcion:
-    'Área encargada de orientar, acompañar y apoyar ' +
-    'a los estudiantes en diferentes aspectos de su ' +
-    'vida universitaria.',
+  if (
+    administrador ||
+    info.telefono_publico_autorizado
+  ) {
+    contacto.telefono = info.contacto_telefono
+  }
 
-  contacto: {
-    nombre: 'Julissa Lizeth Rodríguez Torres',
-    cargo: 'Asistente de Bienestar Universitario del campus',
-    correo: 'bienestarsa@unicah.edu',
-    telefono: '+504 9500-0022',
-    horario: 'Lunes a viernes, de 8:00 a. m. a 5:00 p. m.',
-    ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
-    telefonoPublicoAutorizado: true
-  },
-
-  servicios: [
-    {
-      id: 1,
-      nombre: 'Orientación sobre becas',
-      categoria: 'Apoyo económico',
-      descripcion:
-        'Información y orientación sobre los programas ' +
-        'de becas y beneficios disponibles para estudiantes.',
-      requisitos:
-        'Dependen del tipo de beca y de la documentación ' +
-        'solicitada para cada proceso.'
-    },
-    {
-      id: 2,
-      nombre: 'Orientación vocacional',
-      categoria: 'Orientación estudiantil',
-      descripcion:
-        'Acompañamiento para estudiantes de primer ingreso ' +
-        'o reingreso que necesitan orientación vocacional.',
-      requisitos:
-        'Comunicarse con Bienestar o visitar la oficina ' +
-        'para programar un espacio de atención.'
-    },
-    {
-      id: 3,
-      nombre: 'Asesoramiento emocional',
-      categoria: 'Acompañamiento estudiantil',
-      descripcion:
-        'Orientación emocional para estudiantes que ' +
-        'necesitan acompañamiento y seguimiento.',
-      requisitos:
-        'Solicitar una cita o acudir a Bienestar ' +
-        'para coordinar la atención.',
-      importante:
-        'Este servicio brinda orientación y asesoramiento. ' +
-        'No realiza diagnósticos clínicos.'
-    },
-    {
-      id: 4,
-      nombre: 'Trámites y solvencias',
-      categoria: 'Gestiones estudiantiles',
-      descripcion:
-        'Orientación y aprobación de solvencias para ' +
-        'historial académico, cambio de carrera ' +
-        'o cancelación del período.',
-      requisitos:
-        'Presentar la documentación correspondiente ' +
-        'según el trámite solicitado.'
-    },
-    {
-      id: 5,
-      nombre: 'Quejas, sugerencias y conflictos',
-      categoria: 'Atención estudiantil',
-      descripcion:
-        'Recepción de quejas y sugerencias, así como ' +
-        'orientación ante conflictos entre estudiantes ' +
-        'o entre estudiantes y docentes.',
-      requisitos:
-        'Acudir a Bienestar y explicar la situación.'
-    },
-    {
-      id: 6,
-      nombre: 'Charlas educativas y formativas',
-      categoria: 'Formación',
-      descripcion:
-        'Actividades de formación dirigidas al alumnado, ' +
-        'con participación de profesionales e instituciones ' +
-        'públicas o privadas.',
-      requisitos: 'Participación según la actividad.'
-    },
-    {
-      id: 7,
-      nombre: 'Eventos universitarios',
-      categoria: 'Vida universitaria',
-      descripcion:
-        'Organización de eventos relacionados con la ' +
-        'vida universitaria y fechas importantes del ' +
-        'calendario cívico y cultural.',
-      requisitos:
-        'La organización de actividades con directivas ' +
-        'puede coordinarse mediante una cita previa.'
-    },
-    {
-      id: 8,
-      nombre: 'Asesoría a directivas estudiantiles',
-      categoria: 'Vida universitaria',
-      descripcion:
-        'Orientación a directivas de facultades para ' +
-        'planificar y organizar sus actividades.',
-      requisitos:
-        'Coordinar previamente con Bienestar.'
-    },
-    {
-      id: 9,
-      nombre: 'Clubes y recreación',
-      categoria: 'Vida universitaria',
-      descripcion:
-        'Organización de actividades recreativas y ' +
-        'clubes relacionados con arte, cultura y deportes.',
-      requisitos: 'Por confirmar según el club o actividad.'
-    },
-    {
-      id: 10,
-      nombre: 'Normativa estudiantil',
-      categoria: 'Orientación institucional',
-      descripcion:
-        'Orientación y seguimiento del cumplimiento ' +
-        'del reglamento interno del estudiante.',
-      requisitos: 'Según el procedimiento correspondiente.'
-    },
-    {
-      id: 11,
-      nombre: 'Promoción y captación estudiantil',
-      categoria: 'Proyección institucional',
-      descripcion:
-        'Colaboración con Admisiones en actividades ' +
-        'de promoción universitaria en colegios ' +
-        'y captación de nuevos estudiantes.',
-      requisitos: 'Según la actividad organizada.'
-    }
-  ],
-
-  procedimientoAtencion: [
-    'El estudiante acude a la oficina de Bienestar.',
-    'Explica la necesidad, consulta o situación.',
-    'Se brinda orientación o atención inicial.',
-    'Si requiere un trámite, se indican los documentos necesarios.',
-    'Si corresponde, se programa seguimiento o una cita.',
-    'Cuando es necesario, se orienta sobre la remisión a otra área.'
-  ],
-
-  derivaciones: {
-    pastoral:
-      'Bienestar puede orientar al estudiante hacia ' +
-      'Pastoral cuando necesita acompañamiento espiritual.',
-
-    academica:
-      'Las situaciones académicas pueden remitirse ' +
-      'al área académica correspondiente.',
-
-    externa:
-      'Cuando una situación requiere atención clínica ' +
-      'especializada, se orienta sobre la posibilidad ' +
-      'de acudir a profesionales externos.'
+  return {
+    nombre: info.nombre,
+    descripcion: info.descripcion,
+    contacto,
+    servicios,
+    procedimientoAtencion: info.procedimiento_atencion,
+    derivaciones: info.derivaciones
   }
 }
 
-function obtenerBienestar() {
-  return bienestar
+// Consultar información de Bienestar
+
+async function consultarBienestar(administrador = false) {
+
+  const [informacion, servicios] = await Promise.all([
+
+    pool.query(`
+      SELECT *
+      FROM bienestar_informacion
+      WHERE id = 1
+    `),
+
+    administrador
+      ? pool.query(`
+          SELECT *
+          FROM bienestar_servicios
+          ORDER BY activo DESC, id ASC
+        `)
+      : pool.query(`
+          SELECT
+            id,
+            nombre,
+            categoria,
+            descripcion,
+            requisitos,
+            importante
+          FROM bienestar_servicios
+          WHERE activo = TRUE
+          ORDER BY id ASC
+        `)
+  ])
+
+  if (!informacion.rows.length) {
+    throw new Error('No existe información de Bienestar.')
+  }
+
+  return construirInformacion(
+    informacion.rows[0],
+    servicios.rows,
+    administrador
+  )
+}
+
+// Consulta pública: servicios activos y contacto autorizado
+
+async function obtenerBienestar() {
+
+  return consultarBienestar(false)
+
+}
+
+// Consulta administrativa: todos los datos
+
+async function obtenerBienestarAdmin() {
+
+  return consultarBienestar(true)
+
+}
+
+// Actualizar información general y de atención
+
+async function actualizarInformacionBienestar(datos) {
+
+  const contacto = datos.contacto
+
+  const resultado = await pool.query(
+    `UPDATE bienestar_informacion
+     SET nombre = $1,
+         descripcion = $2,
+         contacto_nombre = $3,
+         contacto_cargo = $4,
+         contacto_correo = $5,
+         contacto_telefono = $6,
+         contacto_horario = $7,
+         contacto_ubicacion = $8,
+         telefono_publico_autorizado = $9,
+         procedimiento_atencion = $10::jsonb,
+         derivaciones = $11::jsonb
+     WHERE id = 1
+     RETURNING id`,
+    [
+      datos.nombre,
+      datos.descripcion,
+      contacto.nombre,
+      contacto.cargo,
+      contacto.correo,
+      contacto.telefono,
+      contacto.horario,
+      contacto.ubicacion,
+      contacto.telefonoPublicoAutorizado,
+      JSON.stringify(datos.procedimientoAtencion),
+      JSON.stringify(datos.derivaciones)
+    ]
+  )
+
+  return resultado.rows[0] || null
+}
+
+// Consultar un servicio
+
+async function obtenerServicioBienestarPorId(id) {
+
+  const resultado = await pool.query(
+    `SELECT *
+     FROM bienestar_servicios
+     WHERE id = $1`,
+    [id]
+  )
+
+  return resultado.rows[0] || null
+}
+
+// Crear servicio
+
+async function crearServicioBienestar(datos) {
+
+  const resultado = await pool.query(
+    `INSERT INTO bienestar_servicios (
+      nombre,
+      categoria,
+      descripcion,
+      requisitos,
+      importante,
+      activo
+    )
+    VALUES ($1, $2, $3, $4, $5, TRUE)
+    RETURNING *`,
+    [
+      datos.nombre,
+      datos.categoria,
+      datos.descripcion,
+      datos.requisitos,
+      datos.importante
+    ]
+  )
+
+  return resultado.rows[0]
+}
+
+// Actualizar servicio
+
+async function actualizarServicioBienestar(id, datos) {
+
+  const resultado = await pool.query(
+    `UPDATE bienestar_servicios
+     SET nombre = $1,
+         categoria = $2,
+         descripcion = $3,
+         requisitos = $4,
+         importante = $5
+     WHERE id = $6
+     RETURNING *`,
+    [
+      datos.nombre,
+      datos.categoria,
+      datos.descripcion,
+      datos.requisitos,
+      datos.importante,
+      id
+    ]
+  )
+
+  return resultado.rows[0] || null
+}
+
+// Activar o desactivar servicio
+
+async function cambiarEstadoServicioBienestar(id, activo) {
+
+  const resultado = await pool.query(
+    `UPDATE bienestar_servicios
+     SET activo = $1
+     WHERE id = $2
+     RETURNING *`,
+    [activo, id]
+  )
+
+  return resultado.rows[0] || null
 }
 
 module.exports = {
-  obtenerBienestar
+  obtenerBienestar,
+  obtenerBienestarAdmin,
+  actualizarInformacionBienestar,
+  obtenerServicioBienestarPorId,
+  crearServicioBienestar,
+  actualizarServicioBienestar,
+  cambiarEstadoServicioBienestar
 }

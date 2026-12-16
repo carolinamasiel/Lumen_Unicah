@@ -61,7 +61,7 @@ router.post('/', async (req, res) => {
 
     // 5. Activar el respaldo si Gemini falla
     try {
-      const respuesta = responderConRespaldo(
+      const respuesta = await responderConRespaldo(
         mensaje.trim(),
         historialSeguro
       )

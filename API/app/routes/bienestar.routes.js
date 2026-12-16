@@ -5,9 +5,9 @@ const { obtenerBienestar } = require('../services/bienestar.service')
 const router = express.Router()
 
 // GET /api/bienestar
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
   try {
-    const bienestar = obtenerBienestar()
+const bienestar = await obtenerBienestar()
 
     // No publicar teléfonos sin autorización
     const contacto = { ...bienestar.contacto }

@@ -1,10 +1,10 @@
-
-const { obtenerServicios } = require('./servicios.service')
+const { obtenerPastoral } = require('./pastoral.service')
 const { obtenerGrupos } = require('./grupos.service')
 const { obtenerBienestar } = require('./bienestar.service')
 const { obtenerBecas } = require('./becas.service')
 const { obtenerContactos } = require('./contactos.service')
 const { obtenerCalendario } = require('./calendario.service')
+const { obtenerDocumentos } = require('./documentos.service')
 async function responderConIA(mensaje, historial = []) {
   if (!process.env.GEMINI_API_KEY) {
     throw new Error('La clave de Gemini no está configurada')
@@ -18,30 +18,53 @@ async function responderConIA(mensaje, historial = []) {
 
   // Información institucional disponible
   
-const datosBienestar = obtenerBienestar()
-
+const datosBienestar = await obtenerBienestar()
 const contactoBienestar = {
   ...datosBienestar.contacto
 }
+const datosPastoral = await obtenerPastoral()
 
 // No enviar teléfonos no autorizados a Gemini
 if (!contactoBienestar.telefonoPublicoAutorizado) {
   delete contactoBienestar.telefono
 }
 
+const calendario = await obtenerCalendario()
+
+const fechaActual = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'America/Tegucigalpa',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit'
+}).format(new Date())
+
 const informacion = {
-  contactos: obtenerContactos(),
-  calendario: obtenerCalendario(),
+ contactos: await obtenerContactos(),
+  calendario,
+  fechaActual,
   institucion: 'Universidad Católica de Honduras',
 
-  pastoral: {
-  ubicacion: 'Oficina de Bienestar y Pastoral, Edificio B',
-  correo: 'pastoralsa@unicah.edu',
-  telefono: '+504 9700-0774',
-  horario: 'Lunes a viernes, de 8:00 a. m. a 4:00 p. m.',
-  contacto: 'Hermana Lucía',
-  servicios: obtenerServicios(),
-  grupos: obtenerGrupos()
+  documentos: (await obtenerDocumentos()).map(documento => ({
+    clave: documento.clave,
+    nombre: documento.nombre,
+    descripcion: documento.descripcion,
+    archivo: documento.nombre_archivo,
+    enlace: `/api/documentos/${documento.clave}/descargar`
+  })),
+
+ pastoral: {
+  nombre: datosPastoral.nombre,
+  descripcion: datosPastoral.descripcion,
+  ubicacion: datosPastoral.contacto.ubicacion,
+  correo: datosPastoral.contacto.correo,
+  telefono: datosPastoral.contacto.telefono,
+  telefonoPublicoAutorizado:
+    datosPastoral.contacto.telefonoPublicoAutorizado,
+  horario: datosPastoral.contacto.horario,
+  contacto: datosPastoral.contacto.nombre,
+  cargo: datosPastoral.contacto.cargo,
+  servicios: datosPastoral.servicios,
+  grupos: await obtenerGrupos()
 },
 
   bienestar: {
@@ -50,7 +73,7 @@ const informacion = {
   },
 
   becas: {
-    programas: obtenerBecas(),
+   programas: await obtenerBecas(),
     aviso:
       'Información basada en material proporcionado ' +
       'para el prototipo. Los beneficios, requisitos ' +
@@ -175,9 +198,11 @@ REGLAS:
    No presentes una actividad general como si fuera
    una actividad próxima ya programada.
 
-   Cuando realmente corresponda, puedes indicar que
-   Pastoral Universitaria atiende en el Edificio B
-   y que la Hermana Lucía es su contacto institucional.
+  Cuando realmente corresponda, proporciona la ubicación
+y el nombre del contacto institucional de Pastoral según
+la información vigente proporcionada al asistente.
+Muestra el teléfono solamente si está autorizado
+para su publicación. No inventes datos de contacto.
 
    Los datos completos de contacto están disponibles
    en la información institucional proporcionada.
@@ -186,20 +211,36 @@ REGLAS:
    innecesarias o invitaciones repetitivas.
 
 19. Cuando un estudiante solicite el contacto de Bienestar,
-    proporciona el nombre de la Lic. Julissa Lizeth
-    Rodríguez Torres, su correo, teléfono y horario
-    según la información institucional disponible.
-      
-    20. SOLICITUD DE BECAS:
-    Cuando un estudiante quiera solicitar una beca,
-    proporciona el formulario REG-PS.206, versión 7,
-    aprobado el 6 de noviembre de 2026.
+    proporciona el nombre, cargo, correo, horario y ubicación
+    según la información institucional vigente.
 
-    Enlace de descarga:
-    [Descargar formulario de solicitud de beca](/formularios/solicitud-beca-unicah.docx)
+    Muestra el teléfono únicamente cuando esté autorizado
+    para su publicación y aparezca en los datos proporcionados.
+    No inventes datos ni recuperes teléfonos no autorizados.
 
-    Muestra el enlace usando Markdown para que
-    el estudiante pueda hacer clic y descargarlo.
+    Muestra el teléfono únicamente cuando esté autorizado
+    para su publicación y aparezca en los datos proporcionados.
+    No inventes datos ni recuperes teléfonos no autorizados.
+   20. DOCUMENTOS Y SOLICITUD DE BECAS:
+
+    Consulta la lista de documentos institucionales
+    proporcionada en la información disponible.
+
+    Para solicitudes de becas, busca el documento
+    con la clave solicitud-beca-unicah.
+
+    Si está disponible, proporciona su enlace de
+    descarga utilizando Markdown.
+
+    Si no está disponible, informa al estudiante
+    que el formulario no se encuentra publicado
+    y recomienda consultar con Bienestar.
+
+    No inventes enlaces, versiones, fechas ni
+    documentos que no aparezcan en la información.
+
+    Utiliza estas mismas reglas para los demás
+    documentos institucionales publicados.
 
 21. EXPLICACIÓN DEL FORMULARIO:
     Si el estudiante pregunta cómo llenarlo,
@@ -386,67 +427,34 @@ salvo que sea necesaria para responder.
     
 CALENDARIO INSTITUCIONAL:
 
-Utiliza los eventos incluidos en informacion.calendario
-cuando el estudiante pregunte por actividades.
+Utiliza informacion.calendario como fuente del calendario.
+La fecha actual en Honduras es ${fechaActual}.
+El período consultado es el indicado en informacion.calendario.periodo.
 
-Distingue las actividades futuras de las pasadas
-comparando sus fechas con la fecha actual.
+Distingue actividades futuras, pasadas, reuniones semanales
+y actividades pendientes. No inventes fechas, horarios ni lugares.
 
-Diferencia los eventos programados, las reuniones
-semanales y las actividades pendientes.
+Si preguntan por actividades próximas, muestra únicamente
+eventos con fecha igual o posterior a la fecha actual y
+estado programada o confirmada.
 
-No inventes horarios ni lugares sin confirmar.
+Si preguntan por actividades pasadas, no afirmes que se
+realizaron a menos que su estado sea realizada.
 
-La programación corresponde al III período 2026.
-No afirmes que las reuniones semanales siguen activas
-fuera de ese período sin confirmación.
-Cuando el estudiante pregunte qué actividades
-"quedan", "vienen" o son "próximas", muestra
-únicamente eventos con fecha igual o posterior
-a la fecha actual.
+Si preguntan por un mes específico, limita la respuesta a ese
+mes y al año correspondiente. Si no hay información, indícalo.
 
-No enumeres eventos pasados como si todavía
-estuvieran pendientes.
+Las reuniones semanales corresponden al período registrado.
+No asegures su continuidad en otros períodos ni fuera de fechas
+confirmadas. Si no existe un período activo o no hay actividades
+registradas, explica que no hay programación disponible.
 
-Si pregunta por actividades que "hubieron",
-"se realizaron" o "ya pasaron", muestra los
-eventos anteriores a la fecha actual.
+No supongas que una actividad con estado programada tiene
+fecha, horario o lugar definitivamente confirmados.
 
-Si pregunta por un mes específico, limita la
-respuesta a ese mes.
-
-Si pregunta por un mes sin actividades
-registradas, explica que no tienes datos
-confirmados para ese mes. No inventes eventos.
-
-
-ESTADO DEL PERÍODO ACADÉMICO:
-
-La programación proporcionada corresponde al
-III período académico de 2026.
-
-Las actividades de Pastoral de ese período
-son información histórica o programada,
-no actividades próximas.
-
-Las clases se reanudarán el 18 de enero de 2027.
-
-Todavía no se dispone de un plan confirmado de
-actividades de Pastoral y Bienestar para el
-siguiente período.
-
-Si preguntan por próximas actividades,
-explica que la nueva programación está pendiente.
-
-Si preguntan por septiembre, octubre, noviembre
-o diciembre de 2026, proporciona las actividades
-registradas de esos meses.
-
-Distingue entre actividades programadas y
-actividades efectivamente realizadas.
-No afirmes que una actividad se realizó solamente
-porque aparece en el plan.
-
+Como dato previamente informado, el reinicio de clases se
+programó para el 18 de enero de 2027. No presentes esta fecha
+como una programación vigente de otros períodos.
 
 INFORMACIÓN OBLIGATORIA SOBRE ESVU:
 Los seminarios ESVU sí tienen costo y se pagan en
@@ -514,16 +522,10 @@ aprobación aparecerá inmediatamente.
 
 INFORMACIÓN SOBRE CATEQUESIS SACRAMENTAL:
 
-Durante el último período informado, los horarios de
-Catequesis Sacramental fueron:
-
-- Jueves a las 2:00 p. m.
-- Viernes a las 3:00 p. m.
-
-Estos horarios corresponden al último período informado.
-No afirmes que siguen vigentes en futuros períodos sin
-una nueva confirmación de Pastoral Universitaria.
-
+Consulta informacion.calendario.actividadesSemanales para
+informar los horarios registrados de Catequesis.
+Aclara el período al que corresponden y no confirmes su
+continuidad en otros períodos sin información institucional.
 
 INFORMACIÓN OFICIAL SOBRE LA NUMERACIÓN DE AULAS EN UNICAH:
 

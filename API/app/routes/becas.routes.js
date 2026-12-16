@@ -5,9 +5,9 @@ const { obtenerBecas } = require('../services/becas.service')
 const router = express.Router()
 
 // GET /api/becas
-router.get('/', (req, res) => {
+router.get('/', async (req, res) => {
   try {
-    const becas = obtenerBecas()
+   const becas = await obtenerBecas()
 
     return res.json({
       estado: 'ok',
