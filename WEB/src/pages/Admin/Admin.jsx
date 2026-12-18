@@ -25,6 +25,7 @@ function Admin() {
   const [mostrarClave, setMostrarClave] = useState(false)
   const [cargando, setCargando] = useState(false)
   const [error, setError] = useState('')
+  const [aviso, setAviso] = useState('')
   const [sesion, setSesion] = useState(null)
 
   // Verificar la vigencia de la sesión
@@ -74,6 +75,7 @@ function Admin() {
     if (cargando) return
 
     setError('')
+    setAviso('')
     setCargando(true)
 
     const inicio = Date.now()
@@ -123,12 +125,26 @@ function Admin() {
     setError('')
   }
 
+  function alActualizarCuenta(resultado) {
+    if (resultado.reiniciarSesion) {
+      cerrarSesion()
+      setCorreo(resultado.usuario.correo)
+      setAviso('Cuenta actualizada. Inicia sesión nuevamente.')
+    } else {
+      setSesion(anterior => anterior
+        ? { ...anterior, usuario: resultado.usuario }
+        : anterior
+      )
+    }
+  }
+
   // Mostrar dashboard si existe una sesión
   if (sesion) {
     return (
       <PanelAdmin
         sesion={sesion}
         cerrarSesion={cerrarSesion}
+        alActualizarCuenta={alActualizarCuenta}
       />
     )
   }
@@ -228,6 +244,12 @@ function Admin() {
               </button>
 
             </div>
+
+            {aviso && (
+              <div className="cuenta-exito" role="status">
+                {aviso}
+              </div>
+            )}
 
             {error && (
               <div className="admin-error" role="alert">

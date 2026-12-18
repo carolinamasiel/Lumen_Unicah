@@ -15,8 +15,8 @@ const camposActividad = `
 `
 
 // Listar actividades de un período académico
-async function obtenerActividades(idPeriodo) {
-  const resultado = await pool.query(`
+async function obtenerActividades(idPeriodo, conexion = pool) {
+  const resultado = await conexion.query(`
     SELECT ${camposActividad}
     FROM actividades
     WHERE id_periodo = $1
@@ -38,8 +38,8 @@ async function obtenerActividadPorId(idActividad) {
 }
 
 // Crear una nueva actividad
-async function crearActividad(datos) {
-  const resultado = await pool.query(`
+async function crearActividad(datos, conexion = pool) {
+  const resultado = await conexion.query(`
     INSERT INTO actividades (
       id_periodo,
       titulo,
@@ -115,7 +115,69 @@ async function cancelarActividad(idActividad) {
   return resultado.rows[0] || null
 }
 
+
+function claveActividad(datos) {
+  const normalizar = valor => String(valor || '')
+    .normalize('NFKC')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+
+  return JSON.stringify([
+    normalizar(datos.titulo),
+    normalizar(datos.fecha),
+    normalizar(datos.hora || 'Por confirmar'),
+    normalizar(datos.lugar || 'Por confirmar')
+  ])
+}
+
+async function importarActividades(idPeriodo, actividades) {
+  const conexion = await pool.connect()
+
+  try {
+    await conexion.query('BEGIN')
+    await conexion.query("SET LOCAL lock_timeout = '5s'")
+    await conexion.query(
+      'LOCK TABLE actividades IN SHARE ROW EXCLUSIVE MODE'
+    )
+
+    const existentes = await obtenerActividades(idPeriodo, conexion)
+    const claves = new Set(existentes.map(claveActividad))
+
+    let insertadas = 0
+    let duplicadas = 0
+
+    for (const actividad of actividades) {
+      const clave = claveActividad(actividad)
+
+      if (claves.has(clave)) {
+        duplicadas++
+        continue
+      }
+
+      await crearActividad({
+        ...actividad,
+        id_periodo: idPeriodo
+      }, conexion)
+
+      claves.add(clave)
+      insertadas++
+    }
+
+    await conexion.query('COMMIT')
+
+    return { insertadas, duplicadas }
+
+  } catch (error) {
+    await conexion.query('ROLLBACK')
+    throw error
+  } finally {
+    conexion.release()
+  }
+}
+
 module.exports = {
+  importarActividades,
   obtenerActividades,
   obtenerActividadPorId,
   crearActividad,

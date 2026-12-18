@@ -1,6 +1,7 @@
 
 const jwt = require('jsonwebtoken')
 const pool = require('../config/database')
+const { versionSesion } = require('../services/auth.service')
 
 async function autenticarAdministrador(req, res, next) {
   res.set('Cache-Control', 'no-store')
@@ -65,6 +66,7 @@ async function autenticarAdministrador(req, res, next) {
         u.id_usuario,
         u.nombre,
         u.correo,
+        u.contrasena_hash,
         r.nombre AS rol
       FROM usuarios u
       INNER JOIN roles r
@@ -82,7 +84,21 @@ async function autenticarAdministrador(req, res, next) {
       })
     }
 
-    req.usuario = resultado.rows[0]
+    const registro = resultado.rows[0]
+
+    if (datos.v !== versionSesion(registro, secreto)) {
+      return res.status(401).json({
+        estado: 'error',
+        mensaje: 'Debes iniciar sesión nuevamente.'
+      })
+    }
+
+    req.usuario = {
+      id_usuario: registro.id_usuario,
+      nombre: registro.nombre,
+      correo: registro.correo,
+      rol: registro.rol
+    }
 
     return next()
 

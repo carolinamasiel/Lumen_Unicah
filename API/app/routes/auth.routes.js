@@ -2,7 +2,7 @@
 const express = require('express')
 const { rateLimit } = require('express-rate-limit')
 
-const { login } = require('../controllers/auth.controller')
+const { login, actualizarPerfil } = require('../controllers/auth.controller')
 
 const {
   autenticarAdministrador
@@ -39,4 +39,26 @@ router.get('/me', autenticarAdministrador, (req, res) => {
   })
 })
 
+
+const limitarPerfil = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-8',
+  legacyHeaders: false,
+  skipSuccessfulRequests: true,
+  keyGenerator: req => String(req.usuario.id_usuario),
+  handler: (req, res) => res.status(429).json({
+    estado: 'error',
+    mensaje: 'Demasiados intentos. Intenta en 15 minutos.'
+  })
+})
+
+router.put(
+  '/me',
+  autenticarAdministrador,
+  limitarPerfil,
+  actualizarPerfil
+)
+
 module.exports = router
+

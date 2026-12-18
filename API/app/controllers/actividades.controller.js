@@ -2,6 +2,7 @@
 const { z } = require('zod')
 
 const {
+  importarActividades,
   obtenerActividades,
   obtenerActividadPorId,
   crearActividad,
@@ -285,7 +286,37 @@ async function cancelar(req, res) {
   }
 }
 
+
+const importarSchema = z.object({
+  id_periodo: actividadSchema.shape.id_periodo,
+  actividades: z.array(
+    crearActividadSchema.omit({ id_periodo: true })
+  ).min(1).max(500)
+})
+
+async function importar(req, res) {
+  const validacion = importarSchema.safeParse(req.body)
+
+  if (!validacion.success) {
+    return responderValidacion(res, validacion)
+  }
+
+  try {
+    const { id_periodo, actividades } = validacion.data
+    const datos = await importarActividades(id_periodo, actividades)
+
+    return res.status(201).json({
+      estado: 'ok',
+      mensaje: 'Calendario importado correctamente.',
+      datos
+    })
+  } catch (error) {
+    return manejarError(res, error)
+  }
+}
+
 module.exports = {
+  importar,
   listar,
   obtener,
   crear,

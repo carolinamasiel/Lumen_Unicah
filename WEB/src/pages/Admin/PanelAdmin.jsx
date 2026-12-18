@@ -1,3 +1,4 @@
+import CuentaAdmin from './CuentaAdmin'
 ﻿import { useEffect, useRef, useState } from 'react'
 
 import {
@@ -142,7 +143,7 @@ function ListaAgenda({ actividades }) {
   ))
 }
 
-function PanelAdmin({ sesion, cerrarSesion }) {
+function PanelAdmin({ sesion, cerrarSesion, alActualizarCuenta }) {
 
   const [pagina, setPagina] = useState('Inicio')
   const [menuAbierto, setMenuAbierto] = useState(false)
@@ -790,24 +791,11 @@ function PanelAdmin({ sesion, cerrarSesion }) {
 
                 /* CONFIGURACIÓN */
 
-                <div className="panel">
-
-                  <h2>Cuenta administrativa</h2>
-
-                  <p>{nombre}</p>
-
-                  <p>{sesion.usuario.correo}</p>
-
-                  <p>Rol: {sesion.usuario.rol}</p>
-
-                  <p className="empty">
-
-                    La edición de usuarios y configuraciones
-                    se habilitará posteriormente.
-
-                  </p>
-
-                </div>
+                
+                <CuentaAdmin
+                  sesion={sesion}
+                  alActualizarCuenta={alActualizarCuenta}
+                />
 
               ) : (
 

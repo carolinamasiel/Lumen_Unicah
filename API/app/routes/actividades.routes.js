@@ -2,6 +2,7 @@
 const express = require('express')
 
 const {
+  importar,
   listar,
   obtener,
   crear,
@@ -25,6 +26,7 @@ router.get('/', listar)
 router.get('/:id', obtener)
 
 // Crear una actividad
+router.post('/importar', importar)
 router.post('/', crear)
 
 // Actualizar una actividad

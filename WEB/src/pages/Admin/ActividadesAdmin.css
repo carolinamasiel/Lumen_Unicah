@@ -954,3 +954,45 @@
     flex: 1 1 120px;
   }
 }
+
+.la-importar-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.la-importacion p {
+  margin: 12px 0;
+}
+
+.la-importar-tabla {
+  max-height: 360px;
+  overflow: auto;
+  border: 1px solid #dce4f2;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.la-importar-tabla table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.la-importar-tabla th,
+.la-importar-tabla td {
+  padding: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  min-width: 110px;
+}
+
+.la-importar-tabla th {
+  position: sticky;
+  top: 0;
+  background: #edf2fc;
+  color: #12367d;
+  text-transform: capitalize;
+}

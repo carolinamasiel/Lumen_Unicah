@@ -91,3 +91,7 @@ export function cancelarActividad(token, id) {
     'PATCH'
   )
 }
+
+export function importarActividades(token, datos) {
+  return realizarSolicitud(token, '/importar', 'POST', datos)
+}

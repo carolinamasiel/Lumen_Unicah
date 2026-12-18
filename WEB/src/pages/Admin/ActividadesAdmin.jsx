@@ -11,6 +11,7 @@ import {
 } from '../../api/actividades.api'
 
 import './ActividadesAdmin.css'
+import ImportarCalendario from './ImportarCalendario'
 
 const formularioInicial = {
   id_periodo: '',
@@ -41,6 +42,7 @@ function ActividadesAdmin({ token, alCambiar }) {
 
   const [formulario, setFormulario] = useState(formularioInicial)
   const [mostrarFormulario, setMostrarFormulario] = useState(false)
+  const [mostrarImportacion, setMostrarImportacion] = useState(false)
   const [idEdicion, setIdEdicion] = useState(null)
 
   const [cargando, setCargando] = useState(true)
@@ -315,6 +317,20 @@ function ActividadesAdmin({ token, alCambiar }) {
           </p>
         </div>
 
+        <div className="la-importar-acciones">
+          <button
+            type="button"
+            className="la-secundario"
+            disabled={!idPeriodo || cargando || guardando || mostrarFormulario || mostrarImportacion}
+            onClick={() => {
+              setError('')
+              setMensaje('')
+              setMostrarImportacion(true)
+            }}
+          >
+            Importar calendario
+          </button>
+
         <button
           type="button"
           className="la-primario"
@@ -323,11 +339,12 @@ function ActividadesAdmin({ token, alCambiar }) {
             !idPeriodo ||
             cargando ||
             guardando ||
-            mostrarFormulario
+            mostrarFormulario || mostrarImportacion
           }
         >
           + Nueva actividad
         </button>
+        </div>
       </header>
 
       <div className="la-periodo">
@@ -338,7 +355,7 @@ function ActividadesAdmin({ token, alCambiar }) {
         <select
           id="la-periodo-filtro"
           value={idPeriodo}
-          disabled={guardando || mostrarFormulario}
+          disabled={guardando || mostrarFormulario || mostrarImportacion}
           onChange={evento => {
             setActividades([])
             setCargando(true)
@@ -391,6 +408,24 @@ function ActividadesAdmin({ token, alCambiar }) {
         <div className="la-mensaje la-exito" role="status">
           {mensaje}
         </div>
+      )}
+
+      {mostrarImportacion && (
+        <ImportarCalendario
+          token={token}
+          idPeriodo={idPeriodo}
+          nombrePeriodo={periodos.find(p => String(p.id_periodo) === idPeriodo)?.nombre || ''}
+          alCerrar={() => setMostrarImportacion(false)}
+          alImportar={resultado => {
+            setMostrarImportacion(false)
+            setMensaje(
+              resultado.insertadas + ' actividades importadas. ' +
+              resultado.duplicadas + ' duplicadas omitidas.'
+            )
+            setRecarga(valor => valor + 1)
+            alCambiar?.()
+          }}
+        />
       )}
 
       {mostrarFormulario && (
@@ -648,7 +683,7 @@ function ActividadesAdmin({ token, alCambiar }) {
                     type="button"
                     className="la-secundario"
                     onClick={() => editarActividad(actividad)}
-                    disabled={guardando || mostrarFormulario}
+                    disabled={guardando || mostrarFormulario || mostrarImportacion}
                   >
                     Editar
                   </button>
@@ -658,7 +693,7 @@ function ActividadesAdmin({ token, alCambiar }) {
                       type="button"
                       className="la-cancelar"
                       onClick={() => confirmarCancelacion(actividad)}
-                      disabled={guardando || mostrarFormulario}
+                      disabled={guardando || mostrarFormulario || mostrarImportacion}
                     >
                       Cancelar
                     </button>

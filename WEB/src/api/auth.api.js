@@ -41,3 +41,17 @@ export async function obtenerSesion(token) {
 
   return procesarRespuesta(respuesta)
 }
+
+export async function actualizarPerfil(token, datos) {
+  const respuesta = await fetch('/api/auth/me', {
+    method: 'PUT',
+    cache: 'no-store',
+    headers: {
+      Authorization: 'Bearer ' + token,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(datos)
+  })
+
+  return procesarRespuesta(respuesta)
+}
