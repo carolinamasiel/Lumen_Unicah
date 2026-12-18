@@ -1,9 +1,12 @@
-
 {
   "rewrites": [
     {
       "source": "/api/:path*",
       "destination": "https://lumen-unicah-api.onrender.com/api/:path*"
+    },
+    {
+      "source": "/admin",
+      "destination": "/index.html"
     }
   ]
 }
